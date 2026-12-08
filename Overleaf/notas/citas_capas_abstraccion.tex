@@ -1,0 +1,134 @@
+% =====================================================================
+%  NOTAS · Citas literales usadas en la Sección 2.1.3 (Capas de abstracción)
+%  Este archivo NO se compila: solo sirve de referencia para revisar
+%  que el texto de la memoria es fiel a las fuentes.
+% =====================================================================
+% ---------------------------------------------------------------------
+% FUENTES · cita original (EN) y traducción (ES), pendiente de parafrasear
+% ---------------------------------------------------------------------
+% [HAL · Yoo y Jerraya 2003, §2 «What is HAL?»] \cite{yoo2003hal}
+%  EN "We define HAL as all the software that is directly dependent on the
+%   underlying HW. The examples of HAL include boot code, context switch
+%   code, codes for configuration and access to HW resources, e.g. MMU,
+%   on-chip bus, bus bridge, timer, etc."
+%  ES «Definimos la HAL como todo el software que depende directamente del
+%   HW subyacente. Algunos ejemplos de HAL son el código de arranque, el
+%   código de cambio de contexto y el código de configuración y acceso a los
+%   recursos del HW, p. ej., la MMU, el bus en chip, el puente de bus, el
+%   temporizador, etc.»
+%
+%  EN "HAL APIs give, to the operating system and application SW, an
+%   abstraction of underlying architecture, especially for data types (e.g.
+%   The integer type has different bit sizes depending on processors), task
+%   context (e.g. context switch), interrupt management (e.g. interrupt
+%   vector), I/O, memory management, etc."
+%  ES «Las API de la HAL proporcionan al sistema operativo y al SW de
+%   aplicación una abstracción de la arquitectura subyacente, especialmente
+%   en cuanto a tipos de datos (p. ej., el tipo entero tiene un tamaño en
+%   bits distinto según el procesador), contexto de tarea (p. ej., cambio de
+%   contexto), gestión de interrupciones (p. ej., vector de interrupciones),
+%   E/S, gestión de memoria, etc.»
+%
+%  EN "When the OS or application SW is designed using HAL APIs, the code is
+%   portable as far as the HAL APIs can be implemented on the underlying HW
+%   architecture. Thus, conventionally, the HAL has been used to ease OS
+%   porting on a new HW architecture."
+%  ES «Cuando el SO o el SW de aplicación se diseña con las API de la HAL, el
+%   código es portable en la medida en que dichas API puedan implementarse
+%   sobre la arquitectura de HW subyacente. Por ello, tradicionalmente, la
+%   HAL se ha utilizado para facilitar la portabilidad del SO a una nueva
+%   arquitectura de HW.»
+%
+%  EN "A device driver gives an abstraction of I/O device. Compared to HAL, it
+%   is limited to I/O, not covers context switch, interrupt management, etc."
+%  ES «Un controlador de dispositivo (driver) proporciona una abstracción de
+%   un dispositivo de E/S. En comparación con la HAL, se limita a la E/S y no
+%   abarca el cambio de contexto, la gestión de interrupciones, etc.»
+%
+% [HAL · Yoo y Jerraya 2003, §4 «HAL as a standard for HW/SW integration»]
+%  EN "Portability enables to port the SW on different HW architectures. In
+%   terms of design reuse, the portability enables to reuse the SW from one
+%   SoC design to another. It can reduce the design efforts otherwise
+%   necessary to adapt the SW on the new HW architecture."
+%  ES «La portabilidad permite trasladar el SW a distintas arquitecturas de
+%   HW. En términos de reutilización del diseño, la portabilidad permite
+%   reutilizar el SW de un diseño SoC a otro. Puede reducir el esfuerzo de
+%   diseño que, de otro modo, haría falta para adaptar el SW a la nueva
+%   arquitectura de HW.»
+%
+% [HAL · Peng y Dömer 2012, Abstract] \cite{peng2012uhal}
+%  EN "The Hardware Abstraction Layer (HAL) is a software layer which resides
+%   between the hardware platform and the operating system (OS). The HAL
+%   hides the implementation details of the hardware platform from the upper
+%   layers of software. The purpose of using a HAL is to reduce the
+%   development period of new systems, shortening the pre-market time, and
+%   increasing software reusability. Although some OS's define an integrated
+%   HAL, these are typically OS-specific and thus not reusable."
+%  ES «La capa de abstracción de hardware (HAL) es una capa de software que
+%   se sitúa entre la plataforma de hardware y el sistema operativo (SO). La
+%   HAL oculta a las capas superiores de software los detalles de
+%   implementación de la plataforma de hardware. El propósito de utilizar una
+%   HAL es reducir el periodo de desarrollo de nuevos sistemas, acortando el
+%   tiempo de salida al mercado y aumentando la reutilización del software.
+%   Aunque algunos SO definen una HAL integrada, estas suelen ser específicas
+%   de cada SO y, por tanto, no son reutilizables.»
+%
+% [HAL · Peng y Dömer 2012, §1 «Introduction»]
+%  EN "However, on account of a change of the hardware architecture and
+%   underlying platform, porting an operating system (OS) and/or an
+%   application requires a lot of efforts in adjustment, modification and
+%   debugging."
+%  ES «Sin embargo, cuando cambian la arquitectura de hardware y la
+%   plataforma subyacente, portar un sistema operativo (SO) o una aplicación
+%   requiere mucho esfuerzo de ajuste, modificación y depuración.»
+%
+%  EN "In order to improve the portability and reusability, software is
+%   generally separated into several layers, a layer of hardware-dependent
+%   software (HDS), typically called hardware abstraction layer (HAL), and
+%   several hardware-independent layers which include the operating system
+%   and application software"
+%  ES «Para mejorar la portabilidad y la reutilización, el software se separa
+%   generalmente en varias capas: una capa de software dependiente del
+%   hardware (HDS), denominada habitualmente capa de abstracción de hardware
+%   (HAL), y varias capas independientes del hardware, que incluyen el
+%   sistema operativo y el software de aplicación.»
+%
+% [OSAL · Zephyr, «OS Abstraction»] \cite{zephyr_osal}
+%  EN "OS abstraction layers (OSAL) provide wrapper function APIs that
+%   encapsulate common system functions offered by any operating system."
+%  ES «Las capas de abstracción del sistema operativo (OSAL) proporcionan API
+%   de funciones envoltorio (wrappers) que encapsulan las funciones de
+%   sistema comunes que ofrece cualquier sistema operativo.»
+%
+%  EN "These APIs make it easier and quicker to develop for, and port code to
+%   multiple software and hardware platforms."
+%  ES «Estas API facilitan y agilizan el desarrollo para múltiples
+%   plataformas de software y hardware, así como la portabilidad del código
+%   entre ellas.»
+%
+%  EN (subpágina POSIX Overview) "The POSIX API is an increasingly popular
+%   OSAL (operating system abstraction layer) for IoT and embedded
+%   applications"
+%  ES «La API POSIX es una OSAL (capa de abstracción del sistema operativo)
+%   cada vez más extendida en aplicaciones IoT y embebidas»
+%
+% [HAL en Zephyr · «Device Driver Model»] \cite{zephyr_drivers}
+%  EN "Each type of driver (e.g. UART, SPI, I2C) is supported by a generic
+%   type API."
+%  ES «Cada tipo de controlador (p. ej., UART, SPI, I2C) se apoya en una API
+%   genérica propia de ese tipo.»
+%
+%  EN "Most drivers will be implementing a device-independent subsystem API.
+%   Applications can simply program to that generic API, [...] application
+%   code is not specific to any particular driver implementation."
+%   (frase recortada: comprobar el texto exacto en la página)
+%  ES «La mayoría de los controladores implementarán una API de subsistema
+%   independiente del dispositivo. Las aplicaciones pueden programar
+%   directamente sobre esa API genérica, [...] el código de la aplicación no
+%   depende de ninguna implementación concreta del controlador.»
+%
+%  EN "The api struct maps generic subsystem APIs to the device-specific
+%   implementations in the driver."
+%  ES «La estructura api asocia las API genéricas del subsistema con las
+%   implementaciones específicas del dispositivo dentro del controlador.»
+% ---------------------------------------------------------------------

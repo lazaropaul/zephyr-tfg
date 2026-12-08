@@ -84,9 +84,102 @@ real también se encuentran en diversos \acs{RTOS}.
 \subsection{Capas de abstracción}
 \label{sec:abstraccion}
 
-\pending{Explicar \acs{HAL} y \acs{OSAL} (definir con \textbackslash acsu la
-primera vez) y por qué desacoplan el firmware del hardware y del sistema
-operativo. Figura: pila aplicación / OSAL / RTOS / HAL / hardware.}
+% Citas originales (EN/ES): notas/citas_capas_abstraccion.tex
+
+Cuando cambian la arquitectura de hardware y la plataforma subyacente, portar
+un sistema operativo o una aplicación requiere mucho esfuerzo de ajuste,
+modificación y depuración~\cite{peng2012uhal}. Para mejorar la portabilidad y la
+reutilización, el software se separa generalmente en varias capas: una capa de
+software dependiente del hardware, denominada habitualmente capa de abstracción
+de hardware (\acsu{HAL}), y varias capas independientes del hardware, que
+incluyen el sistema operativo y el software de
+aplicación~\cite{peng2012uhal}.
+
+La \acs{HAL} es una capa de software que se sitúa entre la plataforma de
+hardware y el sistema operativo, y oculta a las capas superiores los detalles de
+implementación de la plataforma~\cite{peng2012uhal}. Yoo y Jerraya la definen
+como todo el software que depende directamente del hardware subyacente: el
+código de arranque, el código de cambio de contexto y el código de configuración
+y acceso a los recursos del hardware, como la \acsu{MMU}, el bus en chip, el
+puente de bus o el temporizador~\cite{yoo2003hal}. Sus interfaces de
+programación (\acsu{API}) proporcionan al sistema operativo y a la aplicación
+una abstracción de la arquitectura subyacente, especialmente en cuanto a tipos
+de datos (el tipo entero, por ejemplo, tiene un tamaño en bits distinto según el
+procesador), contexto de tarea, gestión de interrupciones, E/S y gestión de
+memoria~\cite{yoo2003hal}.
+
+Cuando el sistema operativo o la aplicación se diseñan con las \acs{API} de la
+\acs{HAL}, el código es portable en la medida en que dichas \acs{API} puedan
+implementarse sobre la arquitectura de hardware subyacente; por ello,
+tradicionalmente, la \acs{HAL} se ha utilizado para facilitar la portabilidad
+del sistema operativo a una nueva arquitectura~\cite{yoo2003hal}. Esta
+portabilidad permite reutilizar el software de un diseño de sistema en chip
+(\acsu{SoC}) a otro y reduce el esfuerzo de diseño que, de otro modo, haría
+falta para adaptarlo a la nueva arquitectura~\cite{yoo2003hal}. El propósito
+final es reducir el periodo de desarrollo de nuevos sistemas, acortando el
+tiempo de salida al mercado y aumentando la reutilización del
+software~\cite{peng2012uhal}. Sin embargo, aunque algunos sistemas operativos
+definen una \acs{HAL} integrada, estas suelen ser específicas de cada sistema
+operativo y, por tanto, no son reutilizables~\cite{peng2012uhal}.
+
+La \acs{HAL} no debe confundirse con un controlador de dispositivo
+(\emph{driver}): este proporciona una abstracción de un dispositivo de E/S, pero
+se limita a la E/S y no abarca el cambio de contexto ni la gestión de
+interrupciones~\cite{yoo2003hal}.
+
+Por encima del sistema operativo existe una abstracción análoga. Las capas de
+abstracción del sistema operativo (\acsu{OSAL}) proporcionan \acs{API} de
+funciones envoltorio (\emph{wrappers}) que encapsulan las funciones de sistema
+comunes que ofrece cualquier sistema operativo~\cite{zephyr_osal}. Estas
+\acs{API} facilitan y agilizan el desarrollo para múltiples plataformas de
+software y hardware, así como la portabilidad del código entre
+ellas~\cite{zephyr_osal}. Un ejemplo es la \acs{API} \acs{POSIX}, una \acs{OSAL}
+cada vez más extendida en aplicaciones \acsu{IoT} y
+embebidas~\cite{zephyr_posix}.
+
+Zephyr aplica este enfoque a sus controladores: cada tipo de controlador (por
+ejemplo, \acsu{UART}, \acsu{SPI} o \acsu{I2C}) se apoya en una \acs{API}
+genérica propia de ese tipo~\cite{zephyr_drivers}. La mayoría de los
+controladores implementan una \acs{API} de subsistema independiente del
+dispositivo, de modo que las aplicaciones programan directamente sobre esa
+\acs{API} genérica y su código no depende de ninguna implementación concreta del
+controlador~\cite{zephyr_drivers}. Internamente, una estructura \texttt{api}
+asocia las \acs{API} genéricas del subsistema con las implementaciones
+específicas del dispositivo dentro del controlador~\cite{zephyr_drivers}.
+
+La Figura~\ref{fig:capas-abstraccion} resume esta organización en capas: la
+\acs{HAL} es la capa de software dependiente del hardware, mientras que el
+sistema operativo, la \acs{OSAL} y la aplicación son capas independientes del
+hardware~\cite{peng2012uhal}.
+
+\begin{figure}[htbp]
+  \centering
+  \begin{tikzpicture}[
+      node distance=1.5mm,
+      capa/.style={draw, rounded corners=2pt, text width=8cm,
+                   minimum height=1.1cm, align=center, font=\small},
+      llave/.style={decorate, decoration={brace, amplitude=6pt}, thick},
+      etiqueta/.style={midway, right=9pt, align=left, font=\footnotesize}]
+    \node[capa, fill=gray!4] (app)
+      {\textbf{Aplicación}\\{\footnotesize Lógica del producto}};
+    \node[capa, fill=gray!10, below=of app] (osal)
+      {\textbf{\acs{OSAL}}\\{\footnotesize \acs{API} comunes del sistema operativo (p.\,ej., \acs{POSIX})}};
+    \node[capa, fill=gray!16, below=of osal] (rtos)
+      {\textbf{\acs{RTOS} (núcleo)}\\{\footnotesize Planificación, sincronización, temporización}};
+    \node[capa, fill=gray!26, below=of rtos] (hal)
+      {\textbf{\acs{HAL}}\\{\footnotesize Arranque, cambio de contexto, interrupciones, E/S}};
+    \node[capa, fill=gray!42, thick, below=3mm of hal] (hw)
+      {\textbf{Hardware}\\{\footnotesize CPU, \acs{MMU}, temporizadores, periféricos}};
+    \draw[llave] ([xshift=3mm]app.north east) -- ([xshift=3mm]rtos.south east)
+      node[etiqueta] {Software\\independiente\\del hardware};
+    \draw[llave] ([xshift=3mm]hal.north east) -- ([xshift=3mm]hal.south east)
+      node[etiqueta] {Software\\dependiente\\del hardware};
+  \end{tikzpicture}
+  \caption{Pila de capas de software de un sistema embebido con abstracción del
+    hardware y del sistema operativo.}
+  \label{fig:capas-abstraccion}
+  \fuente{Elaboración propia a partir de~\cite{peng2012uhal,yoo2003hal,zephyr_osal}.}
+\end{figure}
 
 \subsection{Protocolos de comunicación industriales}
 \label{sec:protocolos}
