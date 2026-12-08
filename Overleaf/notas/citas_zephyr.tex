@@ -1,0 +1,152 @@
+% =====================================================================
+%  NOTAS · Citas literales para la Sección 2.4 (Zephyr RTOS)
+%  Este archivo NO se compila. Cita original y traducción (ES).
+% =====================================================================
+
+% ---------------------------------------------------------------------
+% Qué es
+% ---------------------------------------------------------------------
+% [Docs · Introduction] \cite{zephyr_intro}
+%  "Zephyr is an open source real-time operating system (RTOS) for embedded
+%   devices. It is designed for resource-constrained hardware and scales
+%   from small microcontrollers to multicore 64-bit processors."
+%  ES «Zephyr es un sistema operativo de tiempo real (RTOS) de código
+%   abierto para dispositivos embebidos. Está diseñado para hardware con
+%   recursos limitados y escala desde microcontroladores pequeños hasta
+%   procesadores multinúcleo de 64 bits.»
+%  (Licensing) "Zephyr is licensed under the Apache 2.0 license"
+%  ES «Zephyr se distribuye bajo la licencia Apache 2.0»
+
+% ---------------------------------------------------------------------
+% Arquitectura: núcleo, drivers, módulos, servicios
+% ---------------------------------------------------------------------
+% [Docs · Introduction, «Kernel»] \cite{zephyr_intro}
+%  "The Zephyr kernel provides threads, interrupt handling, synchronization
+%   primitives such as semaphores and mutexes, data passing primitives such
+%   as message queues and pipes, timers, and memory allocation from heaps and
+%   fixed-size slabs."
+%  ES «El núcleo de Zephyr proporciona hilos, gestión de interrupciones,
+%   primitivas de sincronización como semáforos y mutex, primitivas de paso
+%   de datos como colas de mensajes y tuberías, temporizadores y asignación
+%   de memoria desde montículos (heaps) y bloques de tamaño fijo.»
+%  "Scheduling is priority-based, with cooperative and preemptible threads,
+%   optional time slicing, earliest-deadline-first (EDF) scheduling and
+%   meta-IRQ priorities."
+%  ES «La planificación se basa en prioridades, con hilos cooperativos y
+%   expropiables, reparto de tiempo (time slicing) opcional, planificación
+%   por plazo más próximo (EDF) y prioridades meta-IRQ.»
+%
+% [Docs · Introduction, «Device Drivers»] \cite{zephyr_intro}
+%  "Each type of device (UART, SPI, I2C, sensor, display, ...) has a generic
+%   API [...] so that application code does not depend on a specific
+%   device. The device model initializes the drivers that are part of a
+%   system. The devices themselves are described in devicetree."
+%  ES «Cada tipo de dispositivo (UART, SPI, I2C, sensor, pantalla...) tiene
+%   una API genérica [...] de modo que el código de la aplicación no depende
+%   de un dispositivo concreto. El modelo de dispositivos inicializa los
+%   controladores que forman parte de un sistema. Los dispositivos en sí se
+%   describen en devicetree.»
+%
+% [Docs · Introduction, «Modules»] \cite{zephyr_intro}
+%  "Zephyr reuses externally maintained projects, called modules: hardware
+%   abstraction layers (HALs) from silicon vendors, and libraries such as
+%   cryptography, file systems, graphics or radio stacks."
+%  ES «Zephyr reutiliza proyectos mantenidos externamente, llamados
+%   módulos: capas de abstracción de hardware (HAL) de los fabricantes de
+%   silicio y bibliotecas de criptografía, sistemas de ficheros, gráficos o
+%   pilas de radio.»
+%
+% [Docs · Introduction, «Services»] \cite{zephyr_intro}
+%  "OS abstraction: POSIX and CMSIS-RTOS APIs, to port existing code to
+%   Zephyr."
+%  ES «Abstracción del sistema operativo: API POSIX y CMSIS-RTOS, para
+%   portar código existente a Zephyr.»
+%  "Connectivity: Bluetooth host and LE controller, Bluetooth Mesh, USB, CAN,
+%   LoRa and LoRaWAN, Modbus, modems."
+%  ES «Conectividad: host Bluetooth y controlador LE, Bluetooth Mesh, USB,
+%   CAN, LoRa y LoRaWAN, Modbus, módems.»
+
+% ---------------------------------------------------------------------
+% Configuración: devicetree y Kconfig
+% ---------------------------------------------------------------------
+% [Docs · Introduction, «Configuration»] \cite{zephyr_intro}
+%  "Hardware is described with devicetree and software features are selected
+%   with Kconfig. Both are processed at build time, so that an image only
+%   contains what the application has enabled."
+%  ES «El hardware se describe con devicetree y las funcionalidades de
+%   software se seleccionan con Kconfig. Ambos se procesan en tiempo de
+%   compilación, de modo que una imagen solo contiene lo que la aplicación
+%   ha habilitado.»
+%
+% [Docs · Devicetree, «Scope and purpose»] \cite{zephyr_dts}
+%  "A devicetree is primarily a hierarchical data structure that describes
+%   hardware."
+%  ES «Un devicetree es principalmente una estructura de datos jerárquica
+%   que describe el hardware.»
+%  "As such, devicetree is both a hardware description language and a
+%   configuration language for Zephyr."
+%  ES «Así, devicetree es a la vez un lenguaje de descripción de hardware y
+%   un lenguaje de configuración para Zephyr.»
+%  "The build system uses devicetree sources and bindings to produce a
+%   generated C header."
+%  ES «El sistema de compilación usa las fuentes y los bindings de
+%   devicetree para generar una cabecera C.»
+%
+% [Docs · Configuration System (Kconfig)] \cite{zephyr_kconfig}
+%  "The Zephyr kernel and subsystems can be configured at build time to
+%   adapt them for specific application and platform needs. Configuration is
+%   handled through Kconfig, which is the same configuration system used by
+%   the Linux kernel. The goal is to support configuration without having to
+%   change any source code."
+%  ES «El núcleo y los subsistemas de Zephyr pueden configurarse en tiempo
+%   de compilación para adaptarlos a las necesidades concretas de cada
+%   aplicación y plataforma. La configuración se gestiona mediante Kconfig,
+%   el mismo sistema de configuración que usa el núcleo de Linux. El
+%   objetivo es permitir la configuración sin tener que modificar el código
+%   fuente.»
+%  "Code for unused features can be compiled out to save space."
+%  ES «El código de las funcionalidades no utilizadas puede excluirse de la
+%   compilación para ahorrar espacio.»
+
+% ---------------------------------------------------------------------
+% Soporte de RISC-V
+% ---------------------------------------------------------------------
+% [Docs · Introduction, «Supported Hardware»] \cite{zephyr_intro}
+%  "Zephyr supports 1,200+ boards [...] on the following architectures"
+%   (la lista incluye "RISC-V (32- and 64-bit)", ARM Cortex-M/A/R, x86,
+%   Xtensa, etc.)
+%  ES «Zephyr da soporte a más de 1.200 placas [...] sobre las siguientes
+%   arquitecturas» (incluye «RISC-V (32 y 64 bits)»)
+%
+% [Docs · Zephyr support status on RISC-V processors] \cite{zephyr_riscv}
+%  "Zephyr support includes PMP, MMU, user mode, several ISA extensions as
+%   well as semihosting."
+%  ES «El soporte de Zephyr incluye PMP, MMU, modo usuario, varias
+%   extensiones de la ISA y semihosting.»
+
+% ---------------------------------------------------------------------
+% Gobernanza
+% ---------------------------------------------------------------------
+% [zephyrproject.org, pie de página] \cite{zephyr_web}
+%  "Zephyr® Project, a Linux Foundation Project."
+%  ES «Zephyr® Project, un proyecto de la Linux Foundation.»
+%
+% [zephyrproject.org · FAQ] \cite{zephyr_faq}
+%  (citas obtenidas por un agente: cotejar con la fuente)
+%  "The Zephyr Project operates as a community-based, open source RTOS"
+%  ES «El Zephyr Project funciona como un RTOS comunitario y de código
+%   abierto»
+%  "As an open source project, the community contributes to the evolution of
+%   Zephyr by adding support for new hardware"
+%  ES «Como proyecto de código abierto, la comunidad contribuye a la
+%   evolución de Zephyr añadiendo soporte para nuevo hardware»
+%
+% [zephyrproject.org · Governing Board] \cite{zephyr_board}
+%  (cita obtenida por un agente: cotejar con la fuente)
+%  "The Governing Board consists of member representation as well as the TSC
+%   Chair."
+%  ES «El Governing Board está formado por representantes de los miembros y
+%   por el presidente del TSC.»
+%  (Funciones que enumera la página: "Choose policies", "Articulate
+%   strategy", "Provide guidance to the TSC")
+%  ES (elegir las políticas, articular la estrategia, orientar al TSC)

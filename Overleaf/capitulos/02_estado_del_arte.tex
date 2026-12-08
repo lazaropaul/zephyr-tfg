@@ -86,66 +86,35 @@ real también se encuentran en diversos \acs{RTOS}.
 
 % Citas originales (EN/ES): notas/citas_capas_abstraccion.tex
 
-Cuando cambian la arquitectura de hardware y la plataforma subyacente, portar
-un sistema operativo o una aplicación requiere mucho esfuerzo de ajuste,
-modificación y depuración~\cite{peng2012uhal}. Para mejorar la portabilidad y la
-reutilización, el software se separa generalmente en varias capas: una capa de
-software dependiente del hardware, denominada habitualmente capa de abstracción
-de hardware (\acsu{HAL}), y varias capas independientes del hardware, que
-incluyen el sistema operativo y el software de
-aplicación~\cite{peng2012uhal}.
+Portar un sistema operativo o una aplicación a una nueva arquitectura de
+hardware requiere mucho esfuerzo de ajuste, modificación y depuración. Para
+mejorar la portabilidad y la reutilización, el software se separa generalmente
+en una capa dependiente del hardware, denominada capa de abstracción de hardware
+(\acsu{HAL}), y varias capas independientes del hardware, que incluyen el
+sistema operativo y la aplicación~\cite{peng2012uhal}.
 
-La \acs{HAL} es una capa de software que se sitúa entre la plataforma de
-hardware y el sistema operativo, y oculta a las capas superiores los detalles de
-implementación de la plataforma~\cite{peng2012uhal}. Yoo y Jerraya la definen
-como todo el software que depende directamente del hardware subyacente: el
-código de arranque, el código de cambio de contexto y el código de configuración
-y acceso a los recursos del hardware, como la \acsu{MMU}, el bus en chip, el
-puente de bus o el temporizador~\cite{yoo2003hal}. Sus interfaces de
-programación (\acsu{API}) proporcionan al sistema operativo y a la aplicación
-una abstracción de la arquitectura subyacente, especialmente en cuanto a tipos
-de datos (el tipo entero, por ejemplo, tiene un tamaño en bits distinto según el
-procesador), contexto de tarea, gestión de interrupciones, E/S y gestión de
-memoria~\cite{yoo2003hal}.
-
-Cuando el sistema operativo o la aplicación se diseñan con las \acs{API} de la
-\acs{HAL}, el código es portable en la medida en que dichas \acs{API} puedan
-implementarse sobre la arquitectura de hardware subyacente; por ello,
-tradicionalmente, la \acs{HAL} se ha utilizado para facilitar la portabilidad
-del sistema operativo a una nueva arquitectura~\cite{yoo2003hal}. Esta
-portabilidad permite reutilizar el software de un diseño de sistema en chip
-(\acsu{SoC}) a otro y reduce el esfuerzo de diseño que, de otro modo, haría
-falta para adaptarlo a la nueva arquitectura~\cite{yoo2003hal}. El propósito
-final es reducir el periodo de desarrollo de nuevos sistemas, acortando el
-tiempo de salida al mercado y aumentando la reutilización del
-software~\cite{peng2012uhal}. Sin embargo, aunque algunos sistemas operativos
-definen una \acs{HAL} integrada, estas suelen ser específicas de cada sistema
-operativo y, por tanto, no son reutilizables~\cite{peng2012uhal}.
-
-La \acs{HAL} no debe confundirse con un controlador de dispositivo
-(\emph{driver}): este proporciona una abstracción de un dispositivo de E/S, pero
-se limita a la E/S y no abarca el cambio de contexto ni la gestión de
+La \acs{HAL} se sitúa entre el hardware y el sistema operativo y oculta a las
+capas superiores los detalles de la plataforma~\cite{peng2012uhal}. Incluye todo
+el software que depende directamente del hardware, como el código de arranque,
+el cambio de contexto o el acceso a recursos como la \acsu{MMU} o los
+temporizadores, y ofrece interfaces de programación (\acsu{API}) para la gestión
+de interrupciones, la E/S o la memoria~\cite{yoo2003hal}. A diferencia de un
+controlador de dispositivo (\emph{driver}), que se limita a abstraer un
+dispositivo de E/S, la \acs{HAL} abarca también el cambio de contexto y las
 interrupciones~\cite{yoo2003hal}.
 
-Por encima del sistema operativo existe una abstracción análoga. Las capas de
-abstracción del sistema operativo (\acsu{OSAL}) proporcionan \acs{API} de
-funciones envoltorio (\emph{wrappers}) que encapsulan las funciones de sistema
-comunes que ofrece cualquier sistema operativo~\cite{zephyr_osal}. Estas
-\acs{API} facilitan y agilizan el desarrollo para múltiples plataformas de
-software y hardware, así como la portabilidad del código entre
-ellas~\cite{zephyr_osal}. Un ejemplo es la \acs{API} \acs{POSIX}, una \acs{OSAL}
-cada vez más extendida en aplicaciones \acsu{IoT} y
-embebidas~\cite{zephyr_posix}.
+El software diseñado sobre las \acs{API} de la \acs{HAL} es portable a cualquier
+arquitectura sobre la que estas puedan implementarse~\cite{yoo2003hal}, lo que
+reduce el tiempo de desarrollo y de salida al mercado y aumenta la
+reutilización~\cite{peng2012uhal}. Sin embargo, las \acs{HAL} integradas en un
+sistema operativo suelen ser específicas de él y, por tanto, no
+reutilizables~\cite{peng2012uhal}.
 
-Zephyr aplica este enfoque a sus controladores: cada tipo de controlador (por
-ejemplo, \acsu{UART}, \acsu{SPI} o \acsu{I2C}) se apoya en una \acs{API}
-genérica propia de ese tipo~\cite{zephyr_drivers}. La mayoría de los
-controladores implementan una \acs{API} de subsistema independiente del
-dispositivo, de modo que las aplicaciones programan directamente sobre esa
-\acs{API} genérica y su código no depende de ninguna implementación concreta del
-controlador~\cite{zephyr_drivers}. Internamente, una estructura \texttt{api}
-asocia las \acs{API} genéricas del subsistema con las implementaciones
-específicas del dispositivo dentro del controlador~\cite{zephyr_drivers}.
+Por encima del sistema operativo, las capas de abstracción del sistema operativo
+(\acsu{OSAL}) encapsulan en \acs{API} comunes las funciones de sistema que
+ofrece cualquier sistema operativo, lo que facilita portar el código entre
+plataformas~\cite{zephyr_osal}. Un ejemplo extendido en aplicaciones \acsu{IoT}
+y embebidas es \acs{POSIX}~\cite{zephyr_posix}.
 
 La Figura~\ref{fig:capas-abstraccion} resume esta organización en capas: la
 \acs{HAL} es la capa de software dependiente del hardware, mientras que el
@@ -184,81 +153,331 @@ hardware~\cite{peng2012uhal}.
 \subsection{Protocolos de comunicación industriales}
 \label{sec:protocolos}
 
-\pending{BACnet, Modbus, KNX\ldots: qué son, capa física y dónde se usan.
-Valorar una tabla comparativa.}
+% Citas originales (EN): notas/citas_protocolos.tex
+
+Las pasarelas de automatización de edificios descritas en el
+Capítulo~\ref{cap:introduccion} trabajan con varios protocolos de comunicación.
+A continuación se describen los tres principales: Modbus, BACnet y KNX.
+
+\textbf{Modbus.} Es un protocolo de mensajería de capa de aplicación, situado
+en el nivel 7 del modelo \acsu{OSI}, que proporciona comunicación
+cliente/servidor entre dispositivos conectados a distintos tipos de buses o
+redes~\cite{modbus_app}. Estándar serie de facto en la industria desde 1979,
+Modbus sigue permitiendo la comunicación de millones de dispositivos de
+automatización~\cite{modbus_app}. Actualmente se implementa mediante
+\acsu{TCP}/\acsu{IP} sobre Ethernet y mediante transmisión serie asíncrona sobre
+diversos medios: cable (EIA/TIA-232-E, EIA-422, EIA/TIA-485-A), fibra o
+radio~\cite{modbus_app}.
+
+Sobre línea serie, Modbus es un protocolo maestro-esclavo que se sitúa en el
+nivel 2 del modelo \acs{OSI}: un nodo maestro envía órdenes explícitas a uno de
+los nodos esclavos y procesa sus respuestas~\cite{modbus_serial}. La
+especificación define dos modos de transmisión, \acsu{RTU} y \acsu{ASCII}, y la
+interfaz física más habitual es RS-485 de dos hilos~\cite{modbus_serial}. En la
+variante Modbus TCP, todas las unidades de datos de aplicación (\acsu{ADU}) se
+envían por \acs{TCP} al puerto registrado 502~\cite{modbus_tcp}.
+
+\textbf{BACnet.} Es el estándar global de comunicación de datos para redes de
+automatización y control de edificios~\cite{bacnet_about}. Fue desarrollado, y
+es mantenido de forma continua, por el Comité BACnet, conocido formalmente como
+SSPC 135~\cite{bacnet_about}, y es un estándar internacional (ISO 16484-5), un
+estándar europeo y un estándar nacional en muchos países~\cite{bacnet_faq}. Da
+soporte explícito a numerosos sistemas del edificio, como la climatización
+(\acsu{HVAC}), la iluminación, el control de accesos o la gestión de la
+energía~\cite{bacnet_faq}. En cuanto al medio físico, admite una tecnología de
+red específica de par trenzado (\acsu{MSTP}) diseñada para aplicaciones de
+control de edificios, así como redes IPv4 e IPv6, que dan cabida a Ethernet,
+Wi-Fi y otras tecnologías de red~\cite{bacnet_faq}.
+
+\textbf{KNX.} Es un estándar internacional para viviendas y edificios
+inteligentes que conecta la iluminación, la calefacción, las persianas, la
+seguridad y la gestión energética para que todo funcione en
+conjunto~\cite{knx_what}. Su medio de transmisión más consolidado y extendido es
+KNX TP, que utiliza un cable de bus de par trenzado dedicado, diseñado
+específicamente para la automatización de edificios~\cite{knx_tech}. Dispone
+además de una extensión inalámbrica, KNX RF, y de KNXnet/IP, que permite
+transportar telegramas KNX a través de redes troncales Ethernet e
+IP~\cite{knx_tech}.
+
+La Tabla~\ref{tab:protocolos} resume las características principales de los
+tres protocolos.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Resumen de los protocolos de comunicación industriales analizados.}
+  \label{tab:protocolos}
+  \begin{tabularx}{\textwidth}{@{}lLLL@{}}
+    \toprule
+    \textbf{Protocolo} & \textbf{Mantenimiento y norma}
+      & \textbf{Medios físicos} & \textbf{Aplicaciones} \\
+    \midrule
+    Modbus & Modbus Organization
+      & RS-485, RS-232, Ethernet (\acs{TCP}/\acs{IP})
+      & Dispositivos de automatización \\
+    BACnet & Comité SSPC 135; ISO 16484-5
+      & \acs{MSTP}, IPv4/IPv6 (Ethernet, Wi-Fi)
+      & \acs{HVAC}, iluminación, control de accesos, energía \\
+    KNX & KNX Association
+      & Par trenzado (TP), radiofrecuencia (RF), KNXnet/IP
+      & Iluminación, calefacción, persianas, seguridad \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de~\cite{modbus_app,modbus_serial,modbus_tcp,bacnet_about,bacnet_faq,knx_what,knx_tech}.}
+\end{table}
+
+\pending{KNX: añadir número de norma (ISO/IEC 14543-3, EN 50090) con fuente
+oficial.}
 
 % =====================================================================
 \section{La arquitectura RISC-V}
 \label{sec:riscv}
+% Citas originales (EN/ES): notas/citas_riscv.tex
+
+RISC-V es una arquitectura del juego de instrucciones (\acsu{ISA}) que se
+diseñó originalmente para dar soporte a la investigación y la docencia en
+arquitectura de computadores, pero que aspira a convertirse también en una
+arquitectura estándar, libre y abierta para implementaciones
+industriales~\cite{riscv_unpriv}. Entre los objetivos de su diseño figura el de
+ser una \acs{ISA} completamente abierta y disponible libremente para el mundo
+académico y la industria~\cite{riscv_unpriv}.
+
+Una \acs{ISA} RISC-V se define como una \acs{ISA} entera base, que debe estar
+presente en cualquier implementación, más extensiones opcionales~\cite{riscv_unpriv}.
+Hay dos variantes base principales, RV32I y RV64I, que proporcionan espacios de
+direcciones de 32 y 64 bits respectivamente, y dos variantes reducidas, RV32E y
+RV64E, añadidas para dar soporte a microcontroladores pequeños y que tienen la
+mitad de registros enteros~\cite{riscv_unpriv}. Sobre la base se definen
+extensiones estándar: «M» añade multiplicación y división entera; «A»,
+instrucciones atómicas; «F» y «D», aritmética de coma flotante de simple y
+doble precisión, y «C», formas de 16 bits de las instrucciones más
+comunes~\cite{riscv_unpriv}. Las extensiones estándar las define RISC-V
+International; cualquier extensión no definida por esta organización es no
+estándar~\cite{riscv_unpriv}. Por su parte, los perfiles especifican un conjunto
+común, mucho más reducido, de opciones de la \acs{ISA} que aporta el mayor valor
+a la mayoría de los usuarios: cada perfil se construye sobre una \acs{ISA} base
+estándar más un conjunto de extensiones obligatorias~\cite{riscv_profiles}. Por
+ejemplo, RVA20 y RVA22 son perfiles para procesadores de
+aplicación~\cite{riscv_profiles}.
+
+RISC-V International es la sede global, sin ánimo de lucro, del estándar abierto
+RISC-V~\cite{riscv_about}. Se fundó en 2015 como RISC-V Foundation y hoy está
+constituida en Suiza como RISC-V International Association~\cite{riscv_about}.
+Las especificaciones de la \acs{ISA}, sus extensiones y los documentos de apoyo
+los desarrollan, ratifican y mantienen de forma colaborativa los miembros de la
+organización~\cite{riscv_ratified}, y constituyen bloques básicos abiertos y
+libres de \emph{royalties} sobre los que cualquiera puede construir sus propias
+soluciones y servicios~\cite{riscv_about}.
 
 \subsection{Concepto de ISA y ventajas de una ISA abierta}
 \label{sec:isa}
 
-\pending{Definir \acs{ISA} (con \textbackslash acsu) y comparar modelo
-propietario (Arm, x86) frente a abierto.}
+Una \acs{ISA} es, en realidad, una especificación de interfaz y no una
+implementación~\cite{asanovic2014free}. Aunque las \acs{ISA} pueden ser
+propietarias por motivos históricos o comerciales, no existe ninguna razón
+técnica de peso para la falta de \acs{ISA} libres y
+abiertas~\cite{asanovic2014free}. Empresas con \acs{ISA} de éxito como ARM, IBM
+e Intel tienen patentes sobre particularidades de sus \acs{ISA} que impiden a
+otros usarlas sin licencia; las negociaciones duran entre 6 y 24 meses y pueden
+costar entre 1 y 10 millones de dólares, lo que excluye al mundo académico y a
+quienes trabajan con volúmenes pequeños~\cite{asanovic2014free}.
 
-\subsection{Base, extensiones y perfiles}
-\label{sec:riscv-extensiones}
+Además, las \acs{ISA} propietarias no tienen garantizada su continuidad: si una
+empresa desaparece, sus \acs{ISA} desaparecen con ella, como ocurrió con Alpha y
+VAX tras la desaparición de DEC~\cite{asanovic2014free}. Por todo ello, Asanović
+y Patterson concluyen que la industria se beneficiaría de \acs{ISA} libres y
+abiertas viables, del mismo modo que se ha beneficiado del software libre de
+código abierto~\cite{asanovic2014free}.
 
-\pending{RV32I/RV64I, extensiones estándar (M, A, F, D, C\ldots) y perfiles.
-Citar la especificación oficial de RISC-V International.}
 
-\subsection{Gobernanza}
-\label{sec:riscv-gobernanza}
-
-\pending{RISC-V International: quién decide la especificación y cómo.}
 
 % =====================================================================
 \section{Dependencia tecnológica y soberanía digital}
 \label{sec:soberania}
+% Citas originales (EN/ES): notas/citas_soberania.tex
 
-\pending{Contenido con fuentes oficiales (p.\,ej.\ European Chips Act). Ojo a no
-repetir la motivación del Capítulo~\ref{cap:introduccion}: aquí van los hechos
-citados, allí el porqué del trabajo.}
+El 7 de octubre de 2022, la Oficina de Industria y Seguridad (\acsu{BIS}) del
+Departamento de Comercio de los Estados Unidos anunció dos normas de control de
+exportaciones que restringen la capacidad de la República Popular China para
+obtener chips de computación avanzada, desarrollar y mantener supercomputadores
+y fabricar semiconductores avanzados~\cite{bis2022export}. Entre otras medidas,
+estas normas añaden nuevos requisitos de licencia para los productos destinados
+en China a un uso final en supercomputadores o en el desarrollo o la producción
+de semiconductores~\cite{bis2022export}.
+
+Por su parte, la Unión Europea financia el desarrollo de tecnología basada en
+RISC-V. En febrero de 2023, la Empresa Común EuroHPC abrió una convocatoria para
+desarrollar tecnología innovadora de hardware y software para computación de
+altas prestaciones (\acsu{HPC}) basada en el ecosistema abierto
+RISC-V~\cite{eurohpc2023riscv}. Según la propia convocatoria, esta iniciativa
+busca construir y reforzar la propia capacidad de innovación de la Unión,
+contribuye a la soberanía digital más allá de la \acs{HPC} científica y ofrece
+una alternativa creíble y eficiente energéticamente a las soluciones
+propietarias~\cite{eurohpc2023riscv}. De forma similar, la Empresa Común de
+Tecnologías Digitales Clave (KDT) convocó en 2022 propuestas para desarrollar
+bloques de diseño compatibles con RISC-V, con preferencia por que una gran parte
+de ellos se proporcionara con una licencia de código abierto
+permisiva~\cite{kdtju2022riscv}.
+
+\pending{Reglamento de Chips~\cite{chipsact2023}: añadir el artículo 1 y los
+considerandos sobre dependencia de terceros países (descargar el PDF en
+castellano de EUR-Lex a mano).}
 
 % =====================================================================
 \section{Zephyr RTOS}
 \label{sec:zephyr}
+% Citas originales (EN/ES): notas/citas_zephyr.tex
 
-\pending{Qué es, arquitectura (núcleo, devicetree, Kconfig, drivers), modelo de
-gobernanza (Linux Foundation) y soporte de RISC-V. Solo conceptos: las
-herramientas concretas van en el Capítulo~\ref{cap:metodologia}.}
+Zephyr es un sistema operativo de tiempo real de código abierto para
+dispositivos embebidos. Está diseñado para hardware con recursos limitados y
+escala desde microcontroladores pequeños hasta procesadores multinúcleo de 64
+bits~\cite{zephyr_intro}. Se distribuye bajo la licencia Apache
+2.0~\cite{zephyr_intro}.
+
+\textbf{Arquitectura.} El núcleo de Zephyr proporciona hilos, gestión de
+interrupciones, primitivas de sincronización como semáforos y \emph{mutex},
+primitivas de paso de datos como colas de mensajes y tuberías, temporizadores y
+asignación de memoria desde montículos (\emph{heaps}) y bloques de tamaño
+fijo~\cite{zephyr_intro}. La planificación se basa en prioridades, con hilos
+cooperativos y expropiables, reparto de tiempo (\emph{time slicing}) opcional,
+planificación por plazo más próximo (\acsu{EDF}) y prioridades
+meta-IRQ~\cite{zephyr_intro}. Siguiendo el enfoque de la Sección~\ref{sec:abstraccion},
+cada tipo de dispositivo tiene una \acs{API} genérica, de modo que el código de
+la aplicación no depende de un dispositivo concreto; el modelo de dispositivos
+inicializa los controladores que forman parte del sistema, y los dispositivos en
+sí se describen en devicetree~\cite{zephyr_intro}. Zephyr reutiliza además
+proyectos mantenidos externamente, llamados módulos, como las \acs{HAL} de los
+fabricantes de silicio y bibliotecas de criptografía, sistemas de ficheros,
+gráficos o pilas de radio~\cite{zephyr_intro}. Entre sus servicios figuran la
+abstracción del sistema operativo, con las \acs{API} \acs{POSIX} y CMSIS-RTOS
+para portar código existente a Zephyr, y la conectividad: Bluetooth,
+\acsu{USB}, \acsu{CAN}, LoRa y LoRaWAN, Modbus y módems~\cite{zephyr_intro}.
+
+\textbf{Configuración.} En Zephyr, el hardware se describe con devicetree y las
+funcionalidades de software se seleccionan con Kconfig. Ambos se procesan en
+tiempo de compilación, de modo que una imagen solo contiene lo que la aplicación
+ha habilitado~\cite{zephyr_intro}. Un devicetree es principalmente una
+estructura de datos jerárquica que describe el hardware, y en Zephyr actúa a la
+vez como lenguaje de descripción de hardware y como lenguaje de
+configuración~\cite{zephyr_dts}; a partir de sus fuentes y \emph{bindings}, el
+sistema de compilación genera una cabecera C~\cite{zephyr_dts}. Kconfig, el
+mismo sistema de configuración que usa el núcleo de Linux, permite configurar el
+núcleo y los subsistemas en tiempo de compilación para adaptarlos a las
+necesidades de cada aplicación y plataforma sin modificar el código fuente, y
+excluir de la compilación el código de las funcionalidades no utilizadas para
+ahorrar espacio~\cite{zephyr_kconfig}.
+
+\textbf{Soporte de RISC-V.} Zephyr da soporte a más de 1.200 placas sobre
+diversas arquitecturas, entre ellas ARM Cortex-M, Cortex-A y Cortex-R, Intel x86,
+Tensilica Xtensa y RISC-V de 32 y 64 bits~\cite{zephyr_intro}. En RISC-V, este
+soporte incluye la protección física de memoria (\acsu{PMP}), la \acs{MMU}, el
+modo usuario, varias extensiones de la \acs{ISA} y el
+\emph{semihosting}~\cite{zephyr_riscv}.
+
+\textbf{Gobernanza.} Zephyr es un proyecto de la Linux
+Foundation~\cite{zephyr_web} que funciona como un \acs{RTOS} comunitario y de
+código abierto, en el que la comunidad contribuye a su evolución añadiendo, por
+ejemplo, soporte para nuevo hardware~\cite{zephyr_faq}. Su órgano de gobierno,
+el \emph{Governing Board}, está formado por representantes de los miembros y por
+el presidente del comité técnico (\acsu{TSC}), y se encarga de elegir las
+políticas, articular la estrategia y orientar al \acs{TSC}~\cite{zephyr_board}.
 
 % =====================================================================
 \section{Soluciones existentes}
 \label{sec:soluciones}
+% Citas originales (EN/ES): notas/citas_soluciones.tex
 
-\pending{Comparar alternativas (p.\,ej.\ FreeRTOS, NuttX, ThreadX, Zephyr) con
-criterios derivados de la motivación y resumirlas en la tabla.}
+Además de Zephyr (Sección~\ref{sec:zephyr}), existen otros \acs{RTOS} de código
+abierto que dan soporte a RISC-V. Este apartado analiza tres de ellos: FreeRTOS,
+Apache NuttX y Eclipse ThreadX.
 
-% GUÍA: cita la tabla ANTES de que aparezca y di qué se concluye de ella.
-% Datos volátiles (versiones, nº de placas soportadas) con fecha de consulta.
-% Modelo de tabla (descomenta y adapta criterios, filas y citas):
-%
-%% \begin{table}[htbp]
-%%   \centering
-%%   \caption{Comparativa de las soluciones existentes.}
-%%   \label{tab:comparativa}
-%%   \begin{tabularx}{\textwidth}{@{}lCCCC@{}}
-%%     \toprule
-%%     \textbf{Solución} & \textbf{Criterio 1} & \textbf{Criterio 2}
-%%       & \textbf{Criterio 3} & \textbf{Código abierto} \\
-%%     \midrule
-%%     Alternativa A~\cite{clave} & $\times$ & \checkmark & \checkmark & $\times$ \\
-%%     Alternativa B~\cite{clave} & \checkmark & $\times$ & $\times$ & \checkmark \\
-%%     \midrule
-%%     Este trabajo & \checkmark & \checkmark & \checkmark & \checkmark \\
-%%     \bottomrule
-%%   \end{tabularx}
-%%   \fuente{Elaboración propia a partir de las fuentes citadas (consulta: diciembre de 2026).}
-%% \end{table}
+\textbf{FreeRTOS.} Es un \acs{RTOS} para sistemas embebidos líder del mercado
+que da soporte a más de 40 arquitecturas de procesador, con una huella de
+memoria reducida y tiempos de ejecución rápidos~\cite{freertos_web}. Se
+distribuye libremente bajo la licencia de código abierto MIT e incluye un núcleo
+y un conjunto creciente de bibliotecas~\cite{freertos_web}. Ofrece una única
+base de código para más de 40 arquitecturas de microcontrolador, incluidos los
+microcontroladores RISC-V más recientes~\cite{freertos_web}, y forma parte de
+Amazon Web Services~\cite{freertos_web}. Su repositorio oficial contiene
+únicamente los ficheros del núcleo y sus \emph{ports} a cada
+arquitectura~\cite{freertos_kernel}.
+
+\textbf{Apache NuttX.} Es un \acs{RTOS} libre y de código abierto centrado en el
+cumplimiento de estándares y en una huella reducida~\cite{nuttx_web}. Es
+escalable desde entornos de microcontroladores de 8 bits hasta de 64 bits, y los
+principales estándares que lo rigen son \acs{POSIX} y \acsu{ANSI}~\cite{nuttx_web}.
+Funciona en más de 15 arquitecturas de CPU, entre ellas ARM, RISC-V, x86 y
+Xtensa, y en más de 300 placas~\cite{nuttx_web}. Pertenece a la Apache Software
+Foundation y se distribuye bajo la licencia Apache 2.0~\cite{nuttx_web}.
+
+\textbf{Eclipse ThreadX.} Es un \acs{RTOS} diseñado específicamente para
+aplicaciones profundamente embebidas~\cite{threadx_repo}. Microsoft cedió la
+tecnología Azure RTOS a la Eclipse Foundation, y hoy ThreadX se presenta como un
+sistema operativo de tiempo real neutral respecto a los fabricantes, de código
+abierto y con certificación de seguridad, bajo una licencia
+permisiva~\cite{threadx_web}, concretamente la licencia MIT~\cite{threadx_repo}.
+Se ha integrado en los \acsu{SDK} y entornos de desarrollo de los fabricantes
+de semiconductores, y dispone de \emph{port} para RISC-V de 32
+bits~\cite{threadx_repo}.
+
+La Tabla~\ref{tab:comparativa} resume las cuatro alternativas. Todas son de
+código abierto y dan soporte a RISC-V; se diferencian en la organización que las
+gobierna y en el alcance de lo que ofrecen sobre el núcleo.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Comparativa de sistemas operativos de tiempo real de código abierto
+    con soporte para RISC-V.}
+  \label{tab:comparativa}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lp{1.7cm}LLL@{}}
+    \toprule
+    \textbf{RTOS} & \textbf{Licencia} & \textbf{Gobernanza}
+      & \textbf{Hardware soportado} & \textbf{Alcance} \\
+    \midrule
+    FreeRTOS~\cite{freertos_web,freertos_kernel} & MIT
+      & Amazon Web Services
+      & Más de 40 arquitecturas, incluida RISC-V
+      & Núcleo y bibliotecas \\
+    Apache NuttX~\cite{nuttx_web} & Apache 2.0
+      & Apache Software Foundation
+      & Más de 15 arquitecturas, incluida RISC-V; más de 300 placas
+      & Orientado a los estándares \acs{POSIX} y \acs{ANSI} \\
+    Eclipse ThreadX~\cite{threadx_web,threadx_repo} & MIT
+      & Eclipse Foundation
+      & Varias arquitecturas, incluida RISC-V de 32 bits
+      & Integrado en los \acs{SDK} de los fabricantes; certificación de seguridad \\
+    Zephyr~\cite{zephyr_intro,zephyr_web} & Apache 2.0
+      & Linux Foundation
+      & Más de 1.200 placas, incluida RISC-V de 32 y 64 bits
+      & \acs{API} genérica de controladores, devicetree y Kconfig; \acs{POSIX} y CMSIS-RTOS \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de las fuentes citadas (consulta: diciembre de 2026).}
+\end{table}
 
 % =====================================================================
 \section{Conclusiones del capítulo}
 \label{sec:conclusiones-estado}
 
-\pending{Dos o tres frases: qué se ha aprendido y qué decisión se toma a partir
-de ello.}
+% BORRADOR: síntesis propia (no procede de fuentes). Revisar y reescribir con
+% voz propia. No introducir aquí datos nuevos: solo lo ya citado en el capítulo.
+Este capítulo ha mostrado que la portabilidad del firmware entre plataformas se
+apoya en separar el software dependiente del hardware, la \acs{HAL}, del
+independiente, y en abstraer el sistema operativo mediante una \acs{OSAL}
+(Sección~\ref{sec:abstraccion}). También ha mostrado que RISC-V ofrece una
+\acs{ISA} abierta y libre de \emph{royalties}, gobernada por una organización sin
+ánimo de lucro (Sección~\ref{sec:riscv}), en un contexto en el que las
+restricciones a la exportación de semiconductores conviven con la financiación
+europea de tecnología basada en RISC-V para reforzar la soberanía digital
+(Sección~\ref{sec:soberania}).
+
+Todos los \acs{RTOS} de código abierto analizados dan soporte a RISC-V, pero
+Zephyr es el que reúne en un mismo proyecto la abstracción del hardware, mediante
+una \acs{API} genérica de controladores y devicetree, la abstracción del sistema
+operativo, mediante \acs{POSIX} y CMSIS-RTOS, y servicios como Modbus, bajo la
+gobernanza neutral de la Linux Foundation (Tabla~\ref{tab:comparativa}). Por
+ello, este trabajo adopta Zephyr como base de la plataforma común y RISC-V como
+arquitectura sobre la que validarla.
 
 % GUÍA: modelo de figura TikZ (cita la figura ANTES de que aparezca y guía al
 % lector por ella; un pie solo no basta). Útil para la pila de capas de
