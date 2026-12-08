@@ -1,16 +1,3 @@
-% =====================================================================
-%  CAPÍTULO 2 · FUNDAMENTOS Y ESTADO DEL ARTE
-%  Función: dar al lector TODO lo que necesita para entender el trabajo y
-%  situarlo frente a lo que ya existe. Es donde más pesa el rigor (citas).
-%  Reglas clave:
-%   - Cada concepto: qué es, cómo funciona, un elemento visual y qué se hace
-%     hoy con él. Explica los términos técnicos la primera vez.
-%   - Compara (tabla con criterios), no enumeres tecnologías.
-%   - Fuentes primarias u oficiales: artículos, documentación, normas.
-%     Evita Wikipedia, blogs, vídeos o foros como fuente principal.
-%   - No repitas aquí el stack: las herramientas van en el Capítulo 3.
-%   - Si hay «Marco teórico» y «Estado del arte» que se repiten, fusiónalos.
-% =====================================================================
 \chapter{Fundamentos y estado del arte}
 \label{cap:estado}
 
@@ -84,8 +71,6 @@ real también se encuentran en diversos \acs{RTOS}.
 \subsection{Capas de abstracción}
 \label{sec:abstraccion}
 
-% Citas originales (EN/ES): notas/citas_capas_abstraccion.tex
-
 Portar un sistema operativo o una aplicación a una nueva arquitectura de
 hardware requiere mucho esfuerzo de ajuste, modificación y depuración. Para
 mejorar la portabilidad y la reutilización, el software se separa generalmente
@@ -98,7 +83,7 @@ capas superiores los detalles de la plataforma~\cite{peng2012uhal}. Incluye todo
 el software que depende directamente del hardware, como el código de arranque,
 el cambio de contexto o el acceso a recursos como la \acsu{MMU} o los
 temporizadores, y ofrece interfaces de programación (\acsu{API}) para la gestión
-de interrupciones, la E/S o la memoria~\cite{yoo2003hal}. A diferencia de un
+de interrupciones, la E/S o la memoria. A diferencia de un
 controlador de dispositivo (\emph{driver}), que se limita a abstraer un
 dispositivo de E/S, la \acs{HAL} abarca también el cambio de contexto y las
 interrupciones~\cite{yoo2003hal}.
@@ -106,7 +91,7 @@ interrupciones~\cite{yoo2003hal}.
 El software diseñado sobre las \acs{API} de la \acs{HAL} es portable a cualquier
 arquitectura sobre la que estas puedan implementarse~\cite{yoo2003hal}, lo que
 reduce el tiempo de desarrollo y de salida al mercado y aumenta la
-reutilización~\cite{peng2012uhal}. Sin embargo, las \acs{HAL} integradas en un
+reutilización. Sin embargo, las \acs{HAL} integradas en un
 sistema operativo suelen ser específicas de él y, por tanto, no
 reutilizables~\cite{peng2012uhal}.
 
@@ -153,8 +138,6 @@ hardware~\cite{peng2012uhal}.
 \subsection{Protocolos de comunicación industriales}
 \label{sec:protocolos}
 
-% Citas originales (EN): notas/citas_protocolos.tex
-
 Las pasarelas de automatización de edificios descritas en el
 Capítulo~\ref{cap:introduccion} trabajan con varios protocolos de comunicación.
 A continuación se describen los tres principales: Modbus, BACnet y KNX.
@@ -162,29 +145,29 @@ A continuación se describen los tres principales: Modbus, BACnet y KNX.
 \textbf{Modbus.} Es un protocolo de mensajería de capa de aplicación, situado
 en el nivel 7 del modelo \acsu{OSI}, que proporciona comunicación
 cliente/servidor entre dispositivos conectados a distintos tipos de buses o
-redes~\cite{modbus_app}. Estándar serie de facto en la industria desde 1979,
+redes. Estándar serie de facto en la industria desde 1979,
 Modbus sigue permitiendo la comunicación de millones de dispositivos de
-automatización~\cite{modbus_app}. Actualmente se implementa mediante
+automatización. Actualmente se implementa mediante
 \acsu{TCP}/\acsu{IP} sobre Ethernet y mediante transmisión serie asíncrona sobre
 diversos medios: cable (EIA/TIA-232-E, EIA-422, EIA/TIA-485-A), fibra o
 radio~\cite{modbus_app}.
 
 Sobre línea serie, Modbus es un protocolo maestro-esclavo que se sitúa en el
 nivel 2 del modelo \acs{OSI}: un nodo maestro envía órdenes explícitas a uno de
-los nodos esclavos y procesa sus respuestas~\cite{modbus_serial}. La
+los nodos esclavos y procesa sus respuestas. La
 especificación define dos modos de transmisión, \acsu{RTU} y \acsu{ASCII}, y la
 interfaz física más habitual es RS-485 de dos hilos~\cite{modbus_serial}. En la
 variante Modbus TCP, todas las unidades de datos de aplicación (\acsu{ADU}) se
 envían por \acs{TCP} al puerto registrado 502~\cite{modbus_tcp}.
 
 \textbf{BACnet.} Es el estándar global de comunicación de datos para redes de
-automatización y control de edificios~\cite{bacnet_about}. Fue desarrollado, y
+automatización y control de edificios. Fue desarrollado, y
 es mantenido de forma continua, por el Comité BACnet, conocido formalmente como
 SSPC 135~\cite{bacnet_about}, y es un estándar internacional (ISO 16484-5), un
-estándar europeo y un estándar nacional en muchos países~\cite{bacnet_faq}. Da
+estándar europeo y un estándar nacional en muchos países. Da
 soporte explícito a numerosos sistemas del edificio, como la climatización
 (\acsu{HVAC}), la iluminación, el control de accesos o la gestión de la
-energía~\cite{bacnet_faq}. En cuanto al medio físico, admite una tecnología de
+energía. En cuanto al medio físico, admite una tecnología de
 red específica de par trenzado (\acsu{MSTP}) diseñada para aplicaciones de
 control de edificios, así como redes IPv4 e IPv6, que dan cabida a Ethernet,
 Wi-Fi y otras tecnologías de red~\cite{bacnet_faq}.
@@ -194,7 +177,7 @@ inteligentes que conecta la iluminación, la calefacción, las persianas, la
 seguridad y la gestión energética para que todo funcione en
 conjunto~\cite{knx_what}. Su medio de transmisión más consolidado y extendido es
 KNX TP, que utiliza un cable de bus de par trenzado dedicado, diseñado
-específicamente para la automatización de edificios~\cite{knx_tech}. Dispone
+específicamente para la automatización de edificios. Dispone
 además de una extensión inalámbrica, KNX RF, y de KNXnet/IP, que permite
 transportar telegramas KNX a través de redes troncales Ethernet e
 IP~\cite{knx_tech}.
@@ -231,36 +214,34 @@ oficial.}
 % =====================================================================
 \section{La arquitectura RISC-V}
 \label{sec:riscv}
-% Citas originales (EN/ES): notas/citas_riscv.tex
-
 RISC-V es una arquitectura del juego de instrucciones (\acsu{ISA}) que se
 diseñó originalmente para dar soporte a la investigación y la docencia en
 arquitectura de computadores, pero que aspira a convertirse también en una
 arquitectura estándar, libre y abierta para implementaciones
-industriales~\cite{riscv_unpriv}. Entre los objetivos de su diseño figura el de
+industriales. Entre los objetivos de su diseño figura el de
 ser una \acs{ISA} completamente abierta y disponible libremente para el mundo
 académico y la industria~\cite{riscv_unpriv}.
 
 Una \acs{ISA} RISC-V se define como una \acs{ISA} entera base, que debe estar
-presente en cualquier implementación, más extensiones opcionales~\cite{riscv_unpriv}.
+presente en cualquier implementación, más extensiones opcionales.
 Hay dos variantes base principales, RV32I y RV64I, que proporcionan espacios de
 direcciones de 32 y 64 bits respectivamente, y dos variantes reducidas, RV32E y
 RV64E, añadidas para dar soporte a microcontroladores pequeños y que tienen la
-mitad de registros enteros~\cite{riscv_unpriv}. Sobre la base se definen
+mitad de registros enteros. Sobre la base se definen
 extensiones estándar: «M» añade multiplicación y división entera; «A»,
 instrucciones atómicas; «F» y «D», aritmética de coma flotante de simple y
 doble precisión, y «C», formas de 16 bits de las instrucciones más
-comunes~\cite{riscv_unpriv}. Las extensiones estándar las define RISC-V
+comunes. Las extensiones estándar las define RISC-V
 International; cualquier extensión no definida por esta organización es no
 estándar~\cite{riscv_unpriv}. Por su parte, los perfiles especifican un conjunto
 común, mucho más reducido, de opciones de la \acs{ISA} que aporta el mayor valor
 a la mayoría de los usuarios: cada perfil se construye sobre una \acs{ISA} base
-estándar más un conjunto de extensiones obligatorias~\cite{riscv_profiles}. Por
+estándar más un conjunto de extensiones obligatorias. Por
 ejemplo, RVA20 y RVA22 son perfiles para procesadores de
 aplicación~\cite{riscv_profiles}.
 
 RISC-V International es la sede global, sin ánimo de lucro, del estándar abierto
-RISC-V~\cite{riscv_about}. Se fundó en 2015 como RISC-V Foundation y hoy está
+RISC-V. Se fundó en 2015 como RISC-V Foundation y hoy está
 constituida en Suiza como RISC-V International Association~\cite{riscv_about}.
 Las especificaciones de la \acs{ISA}, sus extensiones y los documentos de apoyo
 los desarrollan, ratifican y mantienen de forma colaborativa los miembros de la
@@ -272,10 +253,10 @@ soluciones y servicios~\cite{riscv_about}.
 \label{sec:isa}
 
 Una \acs{ISA} es, en realidad, una especificación de interfaz y no una
-implementación~\cite{asanovic2014free}. Aunque las \acs{ISA} pueden ser
+implementación. Aunque las \acs{ISA} pueden ser
 propietarias por motivos históricos o comerciales, no existe ninguna razón
 técnica de peso para la falta de \acs{ISA} libres y
-abiertas~\cite{asanovic2014free}. Empresas con \acs{ISA} de éxito como ARM, IBM
+abiertas. Empresas con \acs{ISA} de éxito como ARM, IBM
 e Intel tienen patentes sobre particularidades de sus \acs{ISA} que impiden a
 otros usarlas sin licencia; las negociaciones duran entre 6 y 24 meses y pueden
 costar entre 1 y 10 millones de dólares, lo que excluye al mundo académico y a
@@ -283,23 +264,19 @@ quienes trabajan con volúmenes pequeños~\cite{asanovic2014free}.
 
 Además, las \acs{ISA} propietarias no tienen garantizada su continuidad: si una
 empresa desaparece, sus \acs{ISA} desaparecen con ella, como ocurrió con Alpha y
-VAX tras la desaparición de DEC~\cite{asanovic2014free}. Por todo ello, Asanović
+VAX tras la desaparición de DEC. Por todo ello, Asanović
 y Patterson concluyen que la industria se beneficiaría de \acs{ISA} libres y
 abiertas viables, del mismo modo que se ha beneficiado del software libre de
 código abierto~\cite{asanovic2014free}.
 
-
-
 % =====================================================================
 \section{Dependencia tecnológica y soberanía digital}
 \label{sec:soberania}
-% Citas originales (EN/ES): notas/citas_soberania.tex
-
 El 7 de octubre de 2022, la Oficina de Industria y Seguridad (\acsu{BIS}) del
 Departamento de Comercio de los Estados Unidos anunció dos normas de control de
 exportaciones que restringen la capacidad de la República Popular China para
 obtener chips de computación avanzada, desarrollar y mantener supercomputadores
-y fabricar semiconductores avanzados~\cite{bis2022export}. Entre otras medidas,
+y fabricar semiconductores avanzados. Entre otras medidas,
 estas normas añaden nuevos requisitos de licencia para los productos destinados
 en China a un uso final en supercomputadores o en el desarrollo o la producción
 de semiconductores~\cite{bis2022export}.
@@ -308,7 +285,7 @@ Por su parte, la Unión Europea financia el desarrollo de tecnología basada en
 RISC-V. En febrero de 2023, la Empresa Común EuroHPC abrió una convocatoria para
 desarrollar tecnología innovadora de hardware y software para computación de
 altas prestaciones (\acsu{HPC}) basada en el ecosistema abierto
-RISC-V~\cite{eurohpc2023riscv}. Según la propia convocatoria, esta iniciativa
+RISC-V. Según la propia convocatoria, esta iniciativa
 busca construir y reforzar la propia capacidad de innovación de la Unión,
 contribuye a la soberanía digital más allá de la \acs{HPC} científica y ofrece
 una alternativa creíble y eficiente energéticamente a las soluciones
@@ -325,29 +302,27 @@ castellano de EUR-Lex a mano).}
 % =====================================================================
 \section{Zephyr RTOS}
 \label{sec:zephyr}
-% Citas originales (EN/ES): notas/citas_zephyr.tex
-
 Zephyr es un sistema operativo de tiempo real de código abierto para
 dispositivos embebidos. Está diseñado para hardware con recursos limitados y
 escala desde microcontroladores pequeños hasta procesadores multinúcleo de 64
-bits~\cite{zephyr_intro}. Se distribuye bajo la licencia Apache
+bits. Se distribuye bajo la licencia Apache
 2.0~\cite{zephyr_intro}.
 
 \textbf{Arquitectura.} El núcleo de Zephyr proporciona hilos, gestión de
 interrupciones, primitivas de sincronización como semáforos y \emph{mutex},
 primitivas de paso de datos como colas de mensajes y tuberías, temporizadores y
 asignación de memoria desde montículos (\emph{heaps}) y bloques de tamaño
-fijo~\cite{zephyr_intro}. La planificación se basa en prioridades, con hilos
+fijo. La planificación se basa en prioridades, con hilos
 cooperativos y expropiables, reparto de tiempo (\emph{time slicing}) opcional,
 planificación por plazo más próximo (\acsu{EDF}) y prioridades
-meta-IRQ~\cite{zephyr_intro}. Siguiendo el enfoque de la Sección~\ref{sec:abstraccion},
+meta-IRQ. Siguiendo el enfoque de la Sección~\ref{sec:abstraccion},
 cada tipo de dispositivo tiene una \acs{API} genérica, de modo que el código de
 la aplicación no depende de un dispositivo concreto; el modelo de dispositivos
 inicializa los controladores que forman parte del sistema, y los dispositivos en
-sí se describen en devicetree~\cite{zephyr_intro}. Zephyr reutiliza además
+sí se describen en devicetree. Zephyr reutiliza además
 proyectos mantenidos externamente, llamados módulos, como las \acs{HAL} de los
 fabricantes de silicio y bibliotecas de criptografía, sistemas de ficheros,
-gráficos o pilas de radio~\cite{zephyr_intro}. Entre sus servicios figuran la
+gráficos o pilas de radio. Entre sus servicios figuran la
 abstracción del sistema operativo, con las \acs{API} \acs{POSIX} y CMSIS-RTOS
 para portar código existente a Zephyr, y la conectividad: Bluetooth,
 \acsu{USB}, \acsu{CAN}, LoRa y LoRaWAN, Modbus y módems~\cite{zephyr_intro}.
@@ -358,7 +333,7 @@ tiempo de compilación, de modo que una imagen solo contiene lo que la aplicaci�
 ha habilitado~\cite{zephyr_intro}. Un devicetree es principalmente una
 estructura de datos jerárquica que describe el hardware, y en Zephyr actúa a la
 vez como lenguaje de descripción de hardware y como lenguaje de
-configuración~\cite{zephyr_dts}; a partir de sus fuentes y \emph{bindings}, el
+configuración; a partir de sus fuentes y \emph{bindings}, el
 sistema de compilación genera una cabecera C~\cite{zephyr_dts}. Kconfig, el
 mismo sistema de configuración que usa el núcleo de Linux, permite configurar el
 núcleo y los subsistemas en tiempo de compilación para adaptarlos a las
@@ -384,29 +359,27 @@ políticas, articular la estrategia y orientar al \acs{TSC}~\cite{zephyr_board}.
 % =====================================================================
 \section{Soluciones existentes}
 \label{sec:soluciones}
-% Citas originales (EN/ES): notas/citas_soluciones.tex
-
 Además de Zephyr (Sección~\ref{sec:zephyr}), existen otros \acs{RTOS} de código
 abierto que dan soporte a RISC-V. Este apartado analiza tres de ellos: FreeRTOS,
 Apache NuttX y Eclipse ThreadX.
 
 \textbf{FreeRTOS.} Es un \acs{RTOS} para sistemas embebidos líder del mercado
 que da soporte a más de 40 arquitecturas de procesador, con una huella de
-memoria reducida y tiempos de ejecución rápidos~\cite{freertos_web}. Se
+memoria reducida y tiempos de ejecución rápidos. Se
 distribuye libremente bajo la licencia de código abierto MIT e incluye un núcleo
-y un conjunto creciente de bibliotecas~\cite{freertos_web}. Ofrece una única
+y un conjunto creciente de bibliotecas. Ofrece una única
 base de código para más de 40 arquitecturas de microcontrolador, incluidos los
-microcontroladores RISC-V más recientes~\cite{freertos_web}, y forma parte de
+microcontroladores RISC-V más recientes, y forma parte de
 Amazon Web Services~\cite{freertos_web}. Su repositorio oficial contiene
 únicamente los ficheros del núcleo y sus \emph{ports} a cada
 arquitectura~\cite{freertos_kernel}.
 
 \textbf{Apache NuttX.} Es un \acs{RTOS} libre y de código abierto centrado en el
-cumplimiento de estándares y en una huella reducida~\cite{nuttx_web}. Es
+cumplimiento de estándares y en una huella reducida. Es
 escalable desde entornos de microcontroladores de 8 bits hasta de 64 bits, y los
-principales estándares que lo rigen son \acs{POSIX} y \acsu{ANSI}~\cite{nuttx_web}.
+principales estándares que lo rigen son \acs{POSIX} y \acsu{ANSI}.
 Funciona en más de 15 arquitecturas de CPU, entre ellas ARM, RISC-V, x86 y
-Xtensa, y en más de 300 placas~\cite{nuttx_web}. Pertenece a la Apache Software
+Xtensa, y en más de 300 placas. Pertenece a la Apache Software
 Foundation y se distribuye bajo la licencia Apache 2.0~\cite{nuttx_web}.
 
 \textbf{Eclipse ThreadX.} Es un \acs{RTOS} diseñado específicamente para
@@ -414,7 +387,7 @@ aplicaciones profundamente embebidas~\cite{threadx_repo}. Microsoft cedió la
 tecnología Azure RTOS a la Eclipse Foundation, y hoy ThreadX se presenta como un
 sistema operativo de tiempo real neutral respecto a los fabricantes, de código
 abierto y con certificación de seguridad, bajo una licencia
-permisiva~\cite{threadx_web}, concretamente la licencia MIT~\cite{threadx_repo}.
+permisiva~\cite{threadx_web}, concretamente la licencia MIT.
 Se ha integrado en los \acsu{SDK} y entornos de desarrollo de los fabricantes
 de semiconductores, y dispone de \emph{port} para RISC-V de 32
 bits~\cite{threadx_repo}.
@@ -459,8 +432,6 @@ gobierna y en el alcance de lo que ofrecen sobre el núcleo.
 \section{Conclusiones del capítulo}
 \label{sec:conclusiones-estado}
 
-% BORRADOR: síntesis propia (no procede de fuentes). Revisar y reescribir con
-% voz propia. No introducir aquí datos nuevos: solo lo ya citado en el capítulo.
 Este capítulo ha mostrado que la portabilidad del firmware entre plataformas se
 apoya en separar el software dependiente del hardware, la \acs{HAL}, del
 independiente, y en abstraer el sistema operativo mediante una \acs{OSAL}
@@ -478,22 +449,3 @@ operativo, mediante \acs{POSIX} y CMSIS-RTOS, y servicios como Modbus, bajo la
 gobernanza neutral de la Linux Foundation (Tabla~\ref{tab:comparativa}). Por
 ello, este trabajo adopta Zephyr como base de la plataforma común y RISC-V como
 arquitectura sobre la que validarla.
-
-% GUÍA: modelo de figura TikZ (cita la figura ANTES de que aparezca y guía al
-% lector por ella; un pie solo no basta). Útil para la pila de capas de
-% abstracción de la Sección~\ref{sec:abstraccion}.
-%
-%% \begin{figure}[htbp]
-%%   \centering
-%%   \begin{tikzpicture}[node distance=2.2cm,
-%%       caja/.style={draw, rounded corners, minimum width=2.8cm, minimum height=1.1cm,
-%%                    align=center, fill=gray!8},
-%%       flecha/.style={-{Stealth[length=2.5mm]}, thick}]
-%%     \node[caja] (a) {Bloque A};
-%%     \node[caja, right=of a] (b) {Bloque B};
-%%     \draw[flecha] (a) -- node[above, font=\small] {relación} (b);
-%%   \end{tikzpicture}
-%%   \caption{Descripción de la figura.}
-%%   \label{fig:ejemplo}
-%%   \fuente{Elaboración propia a partir de~\cite{clave}.}
-%% \end{figure}
