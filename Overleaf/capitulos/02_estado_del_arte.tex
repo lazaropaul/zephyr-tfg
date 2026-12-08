@@ -18,128 +18,170 @@ Este capítulo introduce los conceptos necesarios para seguir el resto de la
 memoria y analiza las soluciones existentes, con el fin de identificar el hueco
 que cubre este trabajo.
 
+% =====================================================================
 \section{Conceptos fundamentales}
 \label{sec:conceptos}
 
 \subsection{Sistemas embebidos y microcontroladores}
-\label{sec:hardware-microcontrolers}
+\label{sec:embebidos}
 
-Un sistema embebido es todo aquel sistema basado en microprocesadores, el cual se fabrica/desarolla con la intencion de controlar una funcion o serie de funciones, un sistema embebido no esta pensado para poder ser programado en la misma medida que un ordenador convencional por el usuario final. En estos sistemas, los usuarios finales pueden elegir configuraciones que pueden variar ligeramente el funcionamiento del sistema, pero no pueden reemplazar el software que lo compone. Estos sistemas estan pensados para realizar unicamente una funcionalidad concreta a partir de elecciones i configuraciones especificas. Un claro ejemplo seria por ejemplo la centralita ABS de un coche, en una situación donde el ABS tiene que actuar, el sistema se dedica unica i exclusivamente a activar el sistema ABS cuando es necesario, por ello se necessita una detección del bloqueo de las ruedas y la activación inmediata de este cuando el bloqueo es detectado, sin delays ni errores. Podriamos decir que un ordenador convencional tienen el objetivo de ser moldeables, flexibles y , mientras que un sistema embebido tiene el objetivo de ejecutar con excelencia una sola funcionalidad \cite{heath2002embedded}
+Un sistema embebido es un sistema basado en microprocesadores que se diseña con
+la intención de controlar una función o un conjunto concreto de
+funciones~\cite{heath2002embedded}. A diferencia de un ordenador convencional,
+no está pensado para que el usuario final lo programe: este puede elegir
+configuraciones que varían ligeramente su funcionamiento, pero no puede
+reemplazar el software que lo compone. Un ejemplo claro es la centralita del
+sistema antibloqueo de frenos (\acsu{ABS}) de un coche: cuando el ABS tiene que
+actuar, el sistema se dedica única y exclusivamente a detectar el bloqueo de las
+ruedas y a activar el antibloqueo de inmediato, sin retardos ni errores.
+
+Podríamos decir que un ordenador convencional tiene el objetivo de ser moldeable
+y flexible, mientras que un sistema embebido tiene el objetivo de ejecutar con
+excelencia una sola funcionalidad.
+
+\pending{Explicar qué es un microcontrolador (el título lo promete) y añadir un
+elemento visual, p.\,ej.\ diagrama de bloques CPU/memoria/periféricos.}
 
 \subsection{Sistemas operativos en tiempo real}
 \label{sec:rtos}
 
-Los sistemas operativos de tiempo real (RTOS) proporcionan soporte básico para la planificación, la gestión de recursos, la sincronización, la comunicación, la temporización precisa y la E/S. Los RTOS han evolucionado desde sistemas especializados de uso único hasta una amplia variedad de sistemas operativos de propósito más general (como las variantes de tiempo real de Linux). También hemos visto una evolución desde RTOS completamente predecibles, que dan soporte a aplicaciones críticas para la seguridad, hasta otros que dan soporte a aplicaciones de tiempo real no estricto (soft real-time). Dicho soporte incluye el concepto de calidad de servicio (QoS) para sistemas de tiempo real abiertos, aplicado a menudo a aplicaciones multimedia y a sistemas de tiempo real distribuidos, grandes y complejos. Los investigadores en sistemas operativos de tiempo real han desarrollado nuevas ideas y paradigmas que mejoran los sistemas operativos tradicionales para hacerlos más eficientes y predecibles. Algunas de estas ideas se encuentran ya en sistemas operativos tradicionales, y muchas otras se encuentran en la amplia variedad de RTOS presentes hoy en el mercado. El mercado de los RTOS incluye muchos núcleos propietarios, núcleos basados en composición y versiones de tiempo real de sistemas operativos populares como Linux y Windows NT. Muchos estándares de la industria se han visto influidos por la investigación en RTOS, entre ellos las extensiones de tiempo real de POSIX, la Real-Time Specification for Java, OSEK (estándar de RTOS para automoción), Ada83 y Ada95. Este artículo ofrece una visión general de las arquitecturas, principios, paradigmas y nuevas ideas desarrollados en la investigación sobre RTOS durante los últimos 20 años. El artículo se centra en la investigación realizada en el contexto de RTOS completos. Cabe señalar que se ha llevado a cabo y publicado mucha más investigación sobre RTOS centrada en aspectos específicos de los RTOS. Por ejemplo, la investigación sobre sincronización y gestión de memoria en tiempo real ha dado muchos resultados interesantes. Además, muchas de las ideas expuestas en el artículo complementario sobre planificación en tiempo real también se encuentran en diversos RTOS.\cite{stankovic2004rtos}
+\alumnonote{Este párrafo es una traducción casi literal del resumen del
+artículo citado («Este artículo ofrece…», «durante los últimos 20 años»).
+Reescribir con palabras propias y centrado en lo que necesita este TFG.}
 
-\subsection{Capas de abstraccion}
-\label{sec:osal}
+Los sistemas operativos de tiempo real (\acsu{RTOS}) proporcionan soporte básico
+para la planificación, la gestión de recursos, la sincronización, la
+comunicación, la temporización precisa y la E/S~\cite{stankovic2004rtos}. Los
+\acs{RTOS} han evolucionado desde sistemas especializados de uso único hasta una
+amplia variedad de sistemas operativos de propósito más general (como las
+variantes de tiempo real de Linux). También hemos visto una evolución desde
+\acs{RTOS} completamente predecibles, que dan soporte a aplicaciones críticas
+para la seguridad, hasta otros que dan soporte a aplicaciones de tiempo real no
+estricto (\emph{soft real-time}). Dicho soporte incluye el concepto de calidad
+de servicio (\acsu{QoS}) para sistemas de tiempo real abiertos, aplicado a
+menudo a aplicaciones multimedia y a sistemas de tiempo real distribuidos,
+grandes y complejos. Los investigadores en sistemas operativos de tiempo real
+han desarrollado nuevas ideas y paradigmas que mejoran los sistemas operativos
+tradicionales para hacerlos más eficientes y predecibles. Algunas de estas ideas
+se encuentran ya en sistemas operativos tradicionales, y muchas otras se
+encuentran en la amplia variedad de \acs{RTOS} presentes hoy en el mercado. El
+mercado de los \acs{RTOS} incluye muchos núcleos propietarios, núcleos basados
+en composición y versiones de tiempo real de sistemas operativos populares como
+Linux y Windows NT. Muchos estándares de la industria se han visto influidos por
+la investigación en \acs{RTOS}, entre ellos las extensiones de tiempo real de
+\acsu{POSIX}, la \emph{Real-Time Specification for Java}, OSEK (estándar de
+\acs{RTOS} para automoción), Ada83 y Ada95. Este artículo ofrece una visión
+general de las arquitecturas, principios, paradigmas y nuevas ideas
+desarrollados en la investigación sobre \acs{RTOS} durante los últimos 20 años.
+El artículo se centra en la investigación realizada en el contexto de \acs{RTOS}
+completos. Cabe señalar que se ha llevado a cabo y publicado mucha más
+investigación sobre \acs{RTOS} centrada en aspectos específicos de los
+\acs{RTOS}. Por ejemplo, la investigación sobre sincronización y gestión de
+memoria en tiempo real ha dado muchos resultados interesantes. Además, muchas de
+las ideas expuestas en el artículo complementario sobre planificación en tiempo
+real también se encuentran en diversos \acs{RTOS}.
 
-\subsection{Protocolos de comunicacion industriales}
-\label{sec:hardware-microcontrolers}
+\subsection{Capas de abstracción}
+\label{sec:abstraccion}
 
+\pending{Explicar \acs{HAL} y \acs{OSAL} (definir con \textbackslash acsu la
+primera vez) y por qué desacoplan el firmware del hardware y del sistema
+operativo. Figura: pila aplicación / OSAL / RTOS / HAL / hardware.}
+
+\subsection{Protocolos de comunicación industriales}
+\label{sec:protocolos}
+
+\pending{BACnet, Modbus, KNX\ldots: qué son, capa física y dónde se usan.
+Valorar una tabla comparativa.}
+
+% =====================================================================
 \section{La arquitectura RISC-V}
-\label{sec:risc-architecture}
+\label{sec:riscv}
 
-\subsection{Que es una ISA y por qué una ISA abierta}
+\subsection{Concepto de ISA y ventajas de una ISA abierta}
 \label{sec:isa}
 
-\subsection{Base, extensiones i perfiles}
-\label{sec:base-extensions-profiles}
+\pending{Definir \acs{ISA} (con \textbackslash acsu) y comparar modelo
+propietario (Arm, x86) frente a abierto.}
 
-\subsection{Governanza}
-\label{sec:governance}
+\subsection{Base, extensiones y perfiles}
+\label{sec:riscv-extensiones}
 
-\section{Dependencia tecnologica y soberania digital}
-\label{sec:tech-dependencies}
+\pending{RV32I/RV64I, extensiones estándar (M, A, F, D, C\ldots) y perfiles.
+Citar la especificación oficial de RISC-V International.}
 
+\subsection{Gobernanza}
+\label{sec:riscv-gobernanza}
+
+\pending{RISC-V International: quién decide la especificación y cómo.}
+
+% =====================================================================
+\section{Dependencia tecnológica y soberanía digital}
+\label{sec:soberania}
+
+\pending{Contenido con fuentes oficiales (p.\,ej.\ European Chips Act). Ojo a no
+repetir la motivación del Capítulo~\ref{cap:introduccion}: aquí van los hechos
+citados, allí el porqué del trabajo.}
+
+% =====================================================================
 \section{Zephyr RTOS}
 \label{sec:zephyr}
 
-\section{Soluciones existentes}
-\label{sec:existent-solutions}
+\pending{Qué es, arquitectura (núcleo, devicetree, Kconfig, drivers), modelo de
+gobernanza (Linux Foundation) y soporte de RISC-V. Solo conceptos: las
+herramientas concretas van en el Capítulo~\ref{cap:metodologia}.}
 
-\section{Conclusiones del capitulo}
-\label{sec:conclusions-state}
-
-% GUÍA: cita la figura ANTES de que aparezca y guía al lector por ella
-% (qué mirar y qué concluir). Un pie solo no basta.
-\begin{figure}[htbp]
-  \centering
-  \begin{tikzpicture}[node distance=2.2cm,
-      caja/.style={draw, rounded corners, minimum width=2.8cm, minimum height=1.1cm,
-                   align=center, fill=gray!8},
-      flecha/.style={-{Stealth[length=2.5mm]}, thick}]
-    \node[caja] (cli) {Aplicación\\móvil};
-    \node[caja, right=of cli] (srv) {Servidor\\(API REST)};
-    \node[caja, right=of srv, shape=cylinder, shape border rotate=90, aspect=0.25,
-          minimum width=2.2cm] (db) {Base de\\datos};
-    \draw[flecha] (cli.20) -- node[above, font=\small] {petición} (srv.160);
-    \draw[flecha] (srv.200) -- node[below, font=\small] {respuesta} (cli.340);
-    \draw[flecha, <->] (srv) -- node[above, font=\small] {SQL} (db);
-  \end{tikzpicture}
-  \caption{Esquema de la arquitectura cliente-servidor del sistema.}
-  \label{fig:cliente-servidor}
-  \fuente{Elaboración propia a partir de~\cite{martin2022arquitectura}.}
-\end{figure}
-
-\subsection{Usabilidad y su medida}
-\label{sec:usabilidad}
-
-Cuando un trabajo usa una métrica, defínela con precisión. La \ac{SUS} es un
-cuestionario de diez ítems que produce una puntuación entre 0 y
-100 y que propuso Brooke~\cite{brooke1996sus}. Para cada participante, la
-puntuación se calcula como
-\begin{equation}
-  \mathrm{SUS} = 2{,}5 \left( \sum_{i\ \text{impar}} (r_i - 1)
-               + \sum_{i\ \text{par}} (5 - r_i) \right),
-  \label{eq:sus}
-\end{equation}
-donde $r_i \in \{1,\dots,5\}$ es la respuesta al ítem $i$. La
-Ecuación~\eqref{eq:sus} se usa en el Capítulo~\ref{cap:pruebas} para evaluar el
-objetivo~\ref{obj:validacion}.
-
+% =====================================================================
 \section{Soluciones existentes}
 \label{sec:soluciones}
 
-En un \ac{TFG} de aplicación, este apartado es el estudio de mercado; en un
-trabajo de investigación, la revisión de trabajos relacionados. En ambos casos
-se analizan las alternativas con los mismos criterios y se resumen en una tabla.
-En este ejemplo se han revisado tres aplicaciones (A, B y C), elegidas por ser
-las más descargadas de su categoría en noviembre de
-2026~\cite{informe_movil2025}, y un \ac{TFG} previo de la \ac{EPS} que abordó un
-problema parecido con tecnologías web~\cite{ferrer2025tfg}.
+\pending{Comparar alternativas (p.\,ej.\ FreeRTOS, NuttX, ThreadX, Zephyr) con
+criterios derivados de la motivación y resumirlas en la tabla.}
 
-% GUÍA: datos volátiles (descargas, valoraciones de tienda) siempre con fecha
-% de consulta. Cada alternativa con su logo o captura si es una app.
+% GUÍA: cita la tabla ANTES de que aparezca y di qué se concluye de ella.
+% Datos volátiles (versiones, nº de placas soportadas) con fecha de consulta.
+% Modelo de tabla (descomenta y adapta criterios, filas y citas):
+%
+%% \begin{table}[htbp]
+%%   \centering
+%%   \caption{Comparativa de las soluciones existentes.}
+%%   \label{tab:comparativa}
+%%   \begin{tabularx}{\textwidth}{@{}lCCCC@{}}
+%%     \toprule
+%%     \textbf{Solución} & \textbf{Criterio 1} & \textbf{Criterio 2}
+%%       & \textbf{Criterio 3} & \textbf{Código abierto} \\
+%%     \midrule
+%%     Alternativa A~\cite{clave} & $\times$ & \checkmark & \checkmark & $\times$ \\
+%%     Alternativa B~\cite{clave} & \checkmark & $\times$ & $\times$ & \checkmark \\
+%%     \midrule
+%%     Este trabajo & \checkmark & \checkmark & \checkmark & \checkmark \\
+%%     \bottomrule
+%%   \end{tabularx}
+%%   \fuente{Elaboración propia a partir de las fuentes citadas (consulta: diciembre de 2026).}
+%% \end{table}
 
-La Tabla~\ref{tab:comparativa} compara las alternativas con los cuatro criterios
-que se derivan de la motivación. Ninguna de las soluciones analizadas combina la
-ocupación en tiempo real con la reserva desde el móvil, que es precisamente el
-hueco que pretende cubrir \emph{SalaLibre}.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Comparativa de las soluciones existentes.}
-  \label{tab:comparativa}
-  \begin{tabularx}{\textwidth}{@{}lCCCC@{}}
-    \toprule
-    \textbf{Solución} & \textbf{Ocupación en tiempo real} & \textbf{Reserva móvil}
-      & \textbf{Avisos} & \textbf{Código abierto} \\
-    \midrule
-    Aplicación A~\cite{ejemplo_appA} & $\times$ & \checkmark & \checkmark & $\times$ \\
-    Aplicación B~\cite{ejemplo_appB} &\checkmark & $\times$ & $\times$ & $\times$ \\
-    Aplicación C~\cite{garcia2024movil} & $\times$ & \checkmark & $\times$ & \checkmark \\
-    \midrule
-    \emph{SalaLibre} (este trabajo) & \checkmark & \checkmark & \checkmark & \checkmark \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de las fuentes citadas (consulta: noviembre de 2026).}
-\end{table}
-
+% =====================================================================
 \section{Conclusiones del capítulo}
 \label{sec:conclusiones-estado}
 
-Cierra el capítulo con dos o tres frases: qué se ha aprendido y qué decisión
-se toma a partir de ello. En este caso, la falta de soluciones que integren
-ocupación y reserva justifica el desarrollo de una aplicación propia, cuyos
-requisitos se derivan de los criterios de la Tabla~\ref{tab:comparativa}.
+\pending{Dos o tres frases: qué se ha aprendido y qué decisión se toma a partir
+de ello.}
+
+% GUÍA: modelo de figura TikZ (cita la figura ANTES de que aparezca y guía al
+% lector por ella; un pie solo no basta). Útil para la pila de capas de
+% abstracción de la Sección~\ref{sec:abstraccion}.
+%
+%% \begin{figure}[htbp]
+%%   \centering
+%%   \begin{tikzpicture}[node distance=2.2cm,
+%%       caja/.style={draw, rounded corners, minimum width=2.8cm, minimum height=1.1cm,
+%%                    align=center, fill=gray!8},
+%%       flecha/.style={-{Stealth[length=2.5mm]}, thick}]
+%%     \node[caja] (a) {Bloque A};
+%%     \node[caja, right=of a] (b) {Bloque B};
+%%     \draw[flecha] (a) -- node[above, font=\small] {relación} (b);
+%%   \end{tikzpicture}
+%%   \caption{Descripción de la figura.}
+%%   \label{fig:ejemplo}
+%%   \fuente{Elaboración propia a partir de~\cite{clave}.}
+%% \end{figure}
