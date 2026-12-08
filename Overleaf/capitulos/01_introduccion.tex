@@ -12,16 +12,18 @@
 \chapter{Introducción}
 \label{cap:introduccion}
 
-Este capítulo presenta el contexto del trabajo, la motivación que lo origina,
-los objetivos que se persiguen y la organización del resto de la memoria.
+%% Este capítulo presenta el contexto del trabajo, la motivación que lo origina,
+%% los objetivos que se persiguen y la organización del resto de la memoria.
 
 \section{Contexto}
 \label{sec:contexto}
 
-Describe el ámbito en el que se sitúa el trabajo: qué sector, qué usuarios, qué
-tecnología. Cada dato concreto necesita su fuente. Por ejemplo: según un informe
-reciente, el 78\,\% de los estudiantes universitarios usa el móvil para
-gestionar su actividad académica~\cite{informe_movil2025}.
+%% Describe el ámbito en el que se sitúa el trabajo: qué sector, qué usuarios, qué
+%% tecnología. Cada dato concreto necesita su fuente. Por ejemplo: según un informe
+%% reciente, el 78\,\% de los estudiantes universitarios usa el móvil para
+%% gestionar su actividad académica~\cite{informe_movil2025}.
+
+Este trabajo se situa en el ambito de la automatización empresarial y IoT. Hoy en dia, podemos encontrar sistemas embedidos en todos lados, se usan desde automatizaciones en fabricas hasta en casas y edificios, y aqui es donde se situa nuestro proyecto. HMS Networks es una multinacional que se dedica al desarollo de dispositivos de comunicacion industrial [Referencia a HMS] [Explicar datos sobre HMS], la sede con la que se colabora para este proyecto, Intesis, desarolla pasarelas de comunicación para la automatización de edificios. En estas pasarelas de comunicación encontramos protocolos muy conocidos a nivel industrial como Bacnet, Modbus, KNX, etc. [Explicar datos sobre estos protocolos]. Los consumidores principales de estas empresas són grandes empresas, los cuales disponen de grandes edificios que necessitan automatizar, la sede se especializa en soluciones para HVAC [para acronimos], dando soluciones desde Hoteles, centros de datos, universidades... Sus pasarelas se desarollan con dispositivos Espressif para proyectos que requieren un enfoque más IoT y NXP para proyectos que requieran de protocolos como KNX. 
 
 % GUÍA: escribe la referencia pegada a la afirmación que sostiene, no al final
 % del párrafo. Usa ~ antes de \cite para que no se separe de la palabra.
@@ -29,44 +31,76 @@ gestionar su actividad académica~\cite{informe_movil2025}.
 \section{Motivación}
 \label{sec:motivacion}
 
-Explica el problema concreto que se quiere resolver y por qué las soluciones
-actuales no bastan. En este ejemplo, la reserva de salas de estudio obliga a
-consultar varias fuentes y no informa de la ocupación real, un problema que
-trabajos previos ya han señalado~\cite{garcia2024movil}. La aplicación que se
-desarrolla en este \ac{TFG} se llama \emph{SalaLibre}.
+%% Explica el problema concreto que se quiere resolver y por qué las soluciones
+%% actuales no bastan. En este ejemplo, la reserva de salas de estudio obliga a
+%% consultar varias fuentes y no informa de la ocupación real, un problema que
+%% trabajos previos ya han señalado~\cite{garcia2024movil}. La aplicación que se
+%% desarrolla en este \ac{TFG} se llama \emph{SalaLibre}.
+
+La motivación de este proyecto nace de la dependencia tecnologica que hoy en dia vivimos. Las implementaciones que se realizan dentro del mundo del hardware dependen mucho de productos propietarios desarollados por otras empresas o paises, cual cosa genera una dependencia directa que puede llegar a paralizar una empresa en caso de que su distribuidora no pueda proveer. Hay muchos factores, tanto geograficos, eticos, politicos, produccion, y más, que hacen que constantemente las empresas como HMS Networks tengan que buscar nuevos componentes y procesadores, cada cambio, supone un esfuerzo enorme. En una situación parecida se encontró europa recientemente con la guerra economica entre china y estados unidos, donde estados unidos decreto controles de exportacion a China, como bien sabemos, la gran mayoria de componentes de hardware provienen de paises asiaticos, esta politica forzo un cambio en la economia europea, la cual se vio forzada a imponer estas nuevas politicas, esto tuvo un coste masivo, tanto de desarollo, tiempo, planteamiento y de adaptacion dentro del mundo del embebido.
+
+Actualmente muchas empresas europeas fabrican con componentes y procesadores europeos como por ejemplo los procesadores NXP, asegurando asi la proximidad y de la solucion implementada, pero esto no basta, sigue habiendo una dependencia hacia estos componentes, ya que cuando se desarrolla el firmware de un sistema embebido, este va atado al procesador y (en el caso de que se use) al sistema operativo, también conocido como HAL y OSAL, si el dia de mañana, la empresa decide cambiar el procesador o el sistema operativo, tendran que volver a reescribir estas librerias y adaptar su codigo para que el producto funcione.
+
+Es por eso que en este proyecto se plantea como solucion Zephyr, un sistema operativo que separa el desarollo del firmware de los componentes de hardware, un mismo firmware podra ejecutarse en cualquier hardware que cumpla los requisitos que pida el firmware, como por ejemplo , tener un led, un boton, y procesador.
+
+A demás, en este proyecto se tiene la intención de fomentar el desarollo de la arquitectura RISC-V, la cual esa estrechamente relacionada con Zephyr, ya que es una arquitectura de procesador Open Source impulsada por la Union Europea y otros grandes partners como la Linux Fundation, que también son partners de Zephyr. Al ser de codigo abierto, las empresas pueden adaptar el set de instrucciones o consultar que estan usando exactamente, dando asi más seguridad a los productos y un grado de dependencia a factores externos mucho menor.
+
+[Buscar las referencias porque esto lo se yo pero tendria que demostrarlo]
 
 vitor \cite{aquiVaMiLabel}.
 
 \section{Objetivos}
 \label{sec:objetivos}
 
-El objetivo general de este trabajo es diseñar, implementar y validar una
-aplicación móvil que permita consultar la ocupación de las salas de estudio en
-tiempo real y reservarlas. Para alcanzarlo se plantean los siguientes objetivos
-específicos:
+%% El objetivo general de este trabajo es diseñar, implementar y validar una
+%% aplicación móvil que permita consultar la ocupación de las salas de estudio en
+%% tiempo real y reservarlas. Para alcanzarlo se plantean los siguientes objetivos
+%% específicos:
 
-\begin{enumerate}[label=\textbf{O\arabic*.}, ref=O\arabic*]
-  \item \label{obj:estado} Analizar las soluciones existentes y sus carencias
-        mediante una comparativa con criterios explícitos.
-  \item \label{obj:app} Desarrollar una aplicación Android que permita reservar
-        una sala en un máximo de dos pasos.
-  \item \label{obj:rendimiento} Conseguir una latencia media inferior a
-        \qty{100}{ms} con 200 usuarios concurrentes.
-  \item \label{obj:validacion} Validar la usabilidad con usuarios reales y
-        obtener una puntuación \ac{SUS} igual o superior a 70.
-\end{enumerate}
+%% \begin{enumerate}[label=\textbf{O\arabic*.}, ref=O\arabic*]
+%%  \item \label{obj:estado} Analizar las soluciones existentes y sus carencias
+%%        mediante una comparativa con criterios explícitos.
+%%  \item \label{obj:app} Desarrollar una aplicación Android que permita reservar
+%%        una sala en un máximo de dos pasos.
+%%  \item \label{obj:rendimiento} Conseguir una latencia media inferior a
+%%        \qty{100}{ms} con 200 usuarios concurrentes.
+%%  \item \label{obj:validacion} Validar la usabilidad con usuarios reales y
+%%        obtener una puntuación \ac{SUS} igual o superior a 70.
+%% \end{enumerate}
+
+El objetivo de este proyecto es desarollar una base que sea reuitlizada en futuros proyectos sobre Zephyr, independientemente de la arquitectura, y demostrarlo mediante la implementacion en una arquitectura RISC-V.
 
 % GUÍA: un objetivo es medible si al final puedes decir «cumplido / parcial /
 % no cumplido» con una evidencia. «Mejorar el rendimiento» no lo es;
 % «latencia media < 100 ms con 200 usuarios» sí.
 
 \section{Alcance}
+
 \label{sec:alcance}
 
-Indica qué entra y qué queda fuera del trabajo. Por ejemplo, esta versión cubre
-Android y la gestión de reservas, pero no incluye una versión iOS ni el pago de
-servicios. Si durante el desarrollo el alcance cambia, actualiza esta sección y
-los objetivos: el título y los objetivos no pueden prometer más de lo entregado.
+Este proyecto se centra en construir la base sobre la que se podrán desarrollar los futuros productos de HMS Networks con Zephyr, y en demostrar que esta base funciona igual en dos arquitecturas diferentes, para ello, se trabaja con dos placas, un kit de evaluación con procesador RISC-V con soporte para Zephyr (por ejemplo, un Espressif ESP32-C3 o ESP32-C6) y una placa real de HMS Networks con procesador NXP i.MX~RT1021 (Cortex-M7). La idea es que una misma aplicación compile y funcione en las dos placas cambiando únicamente la definición de placa, sin tocar el código común, dentro del alcance del proyecto entran los siguientes puntos:
+
+\begin{itemize}
+
+\item La definición de las dos placas en Zephyr, incluyendo la placa propia de HMS con su configuración de pines, relojes y memoria FlexSPI.
+
+\item Una capa de abstracción del sistema operativo (\ac{OSAL}) sobre Zephyr que ofrezca la misma \ac{API} que el \ac{OSAL} que usa actualmente la empresa (hilos, colas, \emph{mutex} y temporizadores), para que el código existente pueda migrar sin reescribirse.
+
+\item Almacenamiento no volátil portable mediante Zephyr Settings/\ac{NVS}, validado tanto en la flash interna como en una memoria \ac{QSPI} con ejecución directa (\ac{XIP}).
+
+\item Drivers para chips externos usando las \ac{API} de I2C y SPI de Zephyr y el Devicetree, entre ellos el expansor de entradas y salidas PCA9535, un LED RGB, botones y una memoria flash SPI.
+
+\item Una aplicación de demostración con Modbus RTU y Modbus TCP funcionando en las dos placas.
+
+\item Un sistema de integración continua (\ac{CI}) que compile el proyecto para las dos placas y ejecute pruebas sobre hardware real, reutilizando el banco de pruebas automático del que ya dispone la empresa.
+
+\item Una guía que explique cómo añadir una placa nueva, de forma que otra persona pueda hacerlo siguiendo únicamente este documento.
+
+\end{itemize}
+
+Además, si el tiempo lo permite, se plantean algunos puntos opcionales, como integrar el \emph{bootloader} MCUboot con actualizaciones remotas del firmware (\ac{FOTA}), hacer una comparativa en la RT1021 entre la solución actual (FreeRTOS con RTSystem) y Zephyr midiendo el uso de memoria, la latencia de las interrupciones y el tiempo de arranque, y añadir pruebas que se puedan ejecutar sin hardware en la \ac{CI} mediante los emuladores \texttt{native\_sim} y \texttt{qemu\_riscv32}.
+
+Por otro lado, hay aspectos que quedan fuera de este trabajo, no se migra ningún producto real de la empresa a Zephyr. Los repositorios de producto existentes no se modifican, y el resultado del proyecto es la plataforma común (ZephyrSystem) junto con una aplicación de demostración. Tampoco se implementan protocolos como BACnet o KNX sobre Zephyr, ni se aborda la certificación de los productos. Todo esto queda como trabajo futuro, una vez que la base esté validada.
 
 \section{Estructura del documento}
 \label{sec:estructura}

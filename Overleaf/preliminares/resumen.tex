@@ -5,26 +5,17 @@
 %  No es una introducción: el lector tiene que saber el RESULTADO.
 %  Resum y Abstract dicen lo mismo en su idioma, cada uno en su página.
 % =====================================================================
-\begin{otherlanguage}{spanish}
+\begin{otherlanguage}{catalan}
 \chapter*{\resumenname}
 \pdfbookmark[0]{\resumenname}{resumen}
 
-% Ejemplo de estructura (sustitúyelo por tu propio resumen):
-Reservar un espacio de estudio en el campus obliga hoy a consultar varias
-fuentes y no permite saber si una sala está libre en ese momento. Este trabajo
-presenta \emph{SalaLibre}, una aplicación móvil y un servicio web que muestran
-la ocupación de las salas en tiempo real y permiten reservarlas en dos pasos.
+Avui dia, la majoria del firmware que es programa en dispositius enquestats esta lligat a la arquitectura del processador i sistema operatiu, aquestes dependencies fan que poder canviar de components o arquitectura sigui extremadament costos, tant com de recursos com de temps, augmentant així la dependència tecnologica cap altres empreses o paisos.
 
-La solución se ha desarrollado con una metodología iterativa en tres
-incrementos. La aplicación Android se comunica con una API REST que guarda las
-reservas en una base de datos relacional y notifica los cambios a los clientes.
-Se han definido doce requisitos funcionales y cinco no funcionales, y cada uno
-se ha validado con, al menos, un caso de prueba.
+Amb colaboració de HMS Networks, aquest projecte realitza l'estudi sobre la implementació viable de \emph{Zephyr RTOS}, i com aquest pot servir com a una base per a tots els productes dels quals disposa l'empresa, en aquest cas, utilitzant processadors dels quals ja disposen (Cortex-M) i dels quals encara no han sigut implementats (RISC-V).
 
-Las pruebas de carga muestran que, con caché, la latencia media se mantiene por
-debajo de \qty{100}{ms} hasta 400 usuarios concurrentes, mientras que la versión
-inicial superaba ese umbral a partir de 200. Una prueba de usabilidad con ocho
-estudiantes obtuvo una puntuación SUS media de 81 sobre 100. Los datos de este ejemplo son ficticios.
+L'interes en RISC-V ve de la seva etica i filisofia, qualsevol persona o empresa pot implementar el seu set d'instruccions sense haver de dependre ni de pagar llicencies a altres empreses, d'aquesta manera l'empresa pot demanar els processadors i xips a diveros fabricants, a demés, com que l'especificació és publica, pot ser inspeccionada per assegurar l'integritat i seguretat de les caracteristiques d'aquest.
+
+La primera part del projecte estudia com Zephyr funciona, el seu kernel, els drivers, que son els DeviceTree i com utilitzar-los, configuració dels builds amb Kconfig i tot el ecosistema que l'envolta. Per això, en aquest projecte s'ha crea una capa d'abtració (OSAL) que ofereix un comportament com el de les API que implementen actualment l'empresa, perque aplicacions existents puguin migrar a Zephyr sense haver de reescriure tot el codi del producte.
 
 \vspace{1em}
 \noindent\textbf{\clavesname:} \tfgclavesES

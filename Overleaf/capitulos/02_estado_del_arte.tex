@@ -21,16 +21,45 @@ que cubre este trabajo.
 \section{Conceptos fundamentales}
 \label{sec:conceptos}
 
-\subsection{Arquitectura cliente-servidor}
-\label{sec:cliente-servidor}
+\subsection{Sistemas embebidos y microcontroladores}
+\label{sec:hardware-microcontrolers}
 
-Presenta el concepto con tus palabras y apóyalo en fuentes. En una arquitectura
-cliente-servidor, los clientes envían peticiones a un servidor que centraliza
-los datos y la lógica de negocio~\cite{martin2022arquitectura}. La
-Figura~\ref{fig:cliente-servidor} muestra el esquema que sigue este trabajo: la
-aplicación móvil (izquierda) se comunica mediante una \ac{API} \ac{REST} con el
-servidor (centro), que es el único componente que accede a la base de datos
-(derecha). Esta separación permite cambiar el cliente sin modificar los datos.
+Un sistema embebido es todo aquel sistema basado en microprocesadores, el cual se fabrica/desarolla con la intencion de controlar una funcion o serie de funciones, un sistema embebido no esta pensado para poder ser programado en la misma medida que un ordenador convencional por el usuario final. En estos sistemas, los usuarios finales pueden elegir configuraciones que pueden variar ligeramente el funcionamiento del sistema, pero no pueden reemplazar el software que lo compone. Estos sistemas estan pensados para realizar unicamente una funcionalidad concreta a partir de elecciones i configuraciones especificas. Un claro ejemplo seria por ejemplo la centralita ABS de un coche, en una situación donde el ABS tiene que actuar, el sistema se dedica unica i exclusivamente a activar el sistema ABS cuando es necesario, por ello se necessita una detección del bloqueo de las ruedas y la activación inmediata de este cuando el bloqueo es detectado, sin delays ni errores. Podriamos decir que un ordenador convencional tienen el objetivo de ser moldeables, flexibles y , mientras que un sistema embebido tiene el objetivo de ejecutar con excelencia una sola funcionalidad \cite{heath2002embedded}
+
+\subsection{Sistemas operativos en tiempo real}
+\label{sec:rtos}
+
+Los sistemas operativos de tiempo real (RTOS) proporcionan soporte básico para la planificación, la gestión de recursos, la sincronización, la comunicación, la temporización precisa y la E/S. Los RTOS han evolucionado desde sistemas especializados de uso único hasta una amplia variedad de sistemas operativos de propósito más general (como las variantes de tiempo real de Linux). También hemos visto una evolución desde RTOS completamente predecibles, que dan soporte a aplicaciones críticas para la seguridad, hasta otros que dan soporte a aplicaciones de tiempo real no estricto (soft real-time). Dicho soporte incluye el concepto de calidad de servicio (QoS) para sistemas de tiempo real abiertos, aplicado a menudo a aplicaciones multimedia y a sistemas de tiempo real distribuidos, grandes y complejos. Los investigadores en sistemas operativos de tiempo real han desarrollado nuevas ideas y paradigmas que mejoran los sistemas operativos tradicionales para hacerlos más eficientes y predecibles. Algunas de estas ideas se encuentran ya en sistemas operativos tradicionales, y muchas otras se encuentran en la amplia variedad de RTOS presentes hoy en el mercado. El mercado de los RTOS incluye muchos núcleos propietarios, núcleos basados en composición y versiones de tiempo real de sistemas operativos populares como Linux y Windows NT. Muchos estándares de la industria se han visto influidos por la investigación en RTOS, entre ellos las extensiones de tiempo real de POSIX, la Real-Time Specification for Java, OSEK (estándar de RTOS para automoción), Ada83 y Ada95. Este artículo ofrece una visión general de las arquitecturas, principios, paradigmas y nuevas ideas desarrollados en la investigación sobre RTOS durante los últimos 20 años. El artículo se centra en la investigación realizada en el contexto de RTOS completos. Cabe señalar que se ha llevado a cabo y publicado mucha más investigación sobre RTOS centrada en aspectos específicos de los RTOS. Por ejemplo, la investigación sobre sincronización y gestión de memoria en tiempo real ha dado muchos resultados interesantes. Además, muchas de las ideas expuestas en el artículo complementario sobre planificación en tiempo real también se encuentran en diversos RTOS.\cite{stankovic2004rtos}
+
+\subsection{Capas de abstraccion}
+\label{sec:osal}
+
+\subsection{Protocolos de comunicacion industriales}
+\label{sec:hardware-microcontrolers}
+
+\section{La arquitectura RISC-V}
+\label{sec:risc-architecture}
+
+\subsection{Que es una ISA y por qué una ISA abierta}
+\label{sec:isa}
+
+\subsection{Base, extensiones i perfiles}
+\label{sec:base-extensions-profiles}
+
+\subsection{Governanza}
+\label{sec:governance}
+
+\section{Dependencia tecnologica y soberania digital}
+\label{sec:tech-dependencies}
+
+\section{Zephyr RTOS}
+\label{sec:zephyr}
+
+\section{Soluciones existentes}
+\label{sec:existent-solutions}
+
+\section{Conclusiones del capitulo}
+\label{sec:conclusions-state}
 
 % GUÍA: cita la figura ANTES de que aparezca y guía al lector por ella
 % (qué mirar y qué concluir). Un pie solo no basta.
