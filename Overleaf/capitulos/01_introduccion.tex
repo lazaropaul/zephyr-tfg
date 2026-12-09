@@ -52,27 +52,38 @@ vitor \cite{aquiVaMiLabel}.
 \section{Objetivos}
 \label{sec:objetivos}
 
-%% El objetivo general de este trabajo es diseñar, implementar y validar una
-%% aplicación móvil que permita consultar la ocupación de las salas de estudio en
-%% tiempo real y reservarlas. Para alcanzarlo se plantean los siguientes objetivos
-%% específicos:
+El objetivo general de este trabajo es desarrollar una plataforma firmware común
+sobre Zephyr que pueda reutilizarse en futuros productos de HMS Networks con
+independencia de la arquitectura del procesador, y demostrarlo con una misma
+aplicación que compile y funcione en un kit de evaluación RISC-V y en una placa
+real de la empresa con un procesador Cortex-M7. Para alcanzarlo se plantean los
+siguientes objetivos específicos:
 
-%% \begin{enumerate}[label=\textbf{O\arabic*.}, ref=O\arabic*]
-%%  \item \label{obj:estado} Analizar las soluciones existentes y sus carencias
-%%        mediante una comparativa con criterios explícitos.
-%%  \item \label{obj:app} Desarrollar una aplicación Android que permita reservar
-%%        una sala en un máximo de dos pasos.
-%%  \item \label{obj:rendimiento} Conseguir una latencia media inferior a
-%%        \qty{100}{ms} con 200 usuarios concurrentes.
-%%  \item \label{obj:validacion} Validar la usabilidad con usuarios reales y
-%%        obtener una puntuación \ac{SUS} igual o superior a 70.
-%% \end{enumerate}
-
-El objetivo de este proyecto es desarollar una base que sea reuitlizada en futuros proyectos sobre Zephyr, independientemente de la arquitectura, y demostrarlo mediante la implementacion en una arquitectura RISC-V.
-
-% GUÍA: un objetivo es medible si al final puedes decir «cumplido / parcial /
-% no cumplido» con una evidencia. «Mejorar el rendimiento» no lo es;
-% «latencia media < 100 ms con 200 usuarios» sí.
+\begin{enumerate}[label=\textbf{O\arabic*.}, ref=O\arabic*]
+  \item \label{obj:placas} Disponer de las dos placas en Zephyr: el kit
+        ESP32-C3-DevKitM-1 (RISC-V) y una definición de placa propia para la
+        placa de HMS Networks con i.MX~RT1021 (Cortex-M7).
+  \item \label{obj:osal} Implementar una \ac{OSAL} sobre Zephyr con la misma
+        \ac{API} que la \acs{OSAL} actual de la empresa para hilos, colas,
+        \emph{mutex} y temporizadores.
+  \item \label{obj:almacenamiento} Ofrecer un almacenamiento no volátil
+        portable sobre Zephyr Settings/\ac{NVS}, validado tanto en la flash
+        interna como en una memoria \ac{QSPI} con ejecución directa (\ac{XIP}).
+  \item \label{obj:drivers} Desarrollar los controladores de los chips
+        externos (expansor PCA9535, LED RGB, botones y flash SPI) sobre las
+        \acs{API} de I2C y SPI de Zephyr y el devicetree.
+  \item \label{obj:portabilidad} Demostrar la portabilidad con una aplicación
+        Modbus RTU y Modbus TCP que compile y funcione en las dos placas
+        cambiando solo la placa de destino, sin modificar el código común y
+        sin cabeceras del fabricante fuera de las definiciones de placa.
+  \item \label{obj:integracion} Integrar la plataforma en el flujo de trabajo
+        de la empresa: como módulo de Zephyr incluible con west, con las
+        versiones fijadas en un manifiesto y con una integración continua
+        (\ac{CI}) que compile para las dos placas y ejecute pruebas sobre
+        hardware real.
+  \item \label{obj:guia} Documentar cómo añadir una placa nueva, de forma que
+        una tercera persona pueda hacerlo siguiendo únicamente la guía.
+\end{enumerate}
 
 \section{Alcance}
 
