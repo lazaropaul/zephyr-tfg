@@ -20,22 +20,76 @@ del proyecto, las herramientas utilizadas y el análisis de su viabilidad.
 \section{Metodología de desarrollo}
 \label{sec:metodologia}
 
-Se ha seguido un desarrollo iterativo e incremental en tres incrementos, cada
-uno con análisis, implementación y pruebas propios. Se eligió este enfoque
-porque los requisitos de tiempo real dependían de la validación del primer
-incremento, y una planificación en cascada habría retrasado ese riesgo hasta el
-final del proyecto~\cite{martin2022arquitectura}. Al final de cada incremento se
-revisó el avance con la dirección del trabajo.
+El proyecto se ha desarrollado siguiendo un modelo iterativo e incremental.
+Aunque estos enfoques difieren en aspectos como la duración de cada iteración,
+todos comparten un rasgo común: evitar un proceso secuencial de una sola pasada,
+guiado por documentos y con fases cerradas. En este contexto, «iterativo» no
+implica únicamente revisar trabajo ya hecho, sino también avanzar de forma
+evolutiva~\cite{larman2003iid}.
+
+Cada fase del proyecto constituye un incremento que añade un componente a la
+plataforma sobre lo construido en las fases anteriores. Además, se ha seguido el
+concepto de iteraciones guiadas por el riesgo que formalizó el modelo en espiral
+de Boehm, con un paso explícito de evaluación de riesgos en cada
+iteración~\cite{larman2003iid}. El riesgo principal del proyecto es la
+definición de la placa propia de HMS Networks con i.MX~RT1021 y el
+almacenamiento en memoria \acs{QSPI} con \acs{XIP}; para mitigarlo, si esa fase
+se retrasa, la placa de evaluación MIMXRT1020-EVK sirve de apoyo para seguir
+avanzando mientras se resuelve. Ya Royce justificaba un modelo piloto previo
+cuando el proyecto contiene elementos novedosos y factores
+desconocidos~\cite{larman2003iid}; una planificación en cascada habría retrasado
+la detección de estos problemas hasta la fase de integración.
+
+Para gestionar el trabajo dentro de cada incremento se ha utilizado Kanban, una
+estrategia para optimizar el flujo de valor a través de un proceso que combina
+tres prácticas: definir y visualizar el flujo de trabajo, gestionar activamente
+los elementos que lo recorren y mejorarlo de forma continua. El flujo se
+visualiza en un tablero Kanban, y el número de elementos en curso debe limitarse
+de forma explícita (límite \acsu{WIP}). La propia guía de Kanban indica que este
+puede y debe utilizarse para complementar otros enfoques de
+entrega~\cite{kanbanguide2025}, lo que permite combinarlo con el desarrollo
+incremental descrito.
+
+Al final de cada fase, el tutor de la empresa ha revisado los criterios de
+aceptación de la plataforma (Sección~\ref{sec:requisitos}), y el avance se ha
+revisado con la dirección del trabajo en reuniones de seguimiento quincenales.
+
+\pending{Describir el tablero real: herramienta (p.\,ej.\ GitHub Projects,
+Jira), columnas, límite WIP y frecuencia de las reuniones de seguimiento.}
 
 \section{Planificación temporal}
 \label{sec:planificacion}
 
-El proyecto se organizó en tres fases, que se muestran en la
-Figura~\ref{fig:cronograma}. La fase de análisis (F1) se desarrolló entre
-octubre y diciembre; la de diseño e implementación (F2), entre diciembre y
-mayo, y la de validación y cierre (F3), entre mayo y julio, hasta el depósito y
-la defensa. Los hitos en rojo corresponden a las entregas que evalúa el
-Portafoli de la \ac{EPS}.
+El proyecto se ha desarrollado entre noviembre de 2026 y febrero de 2027, con
+una dedicación de 300 horas, las correspondientes a los 12 créditos ECTS del
+\acs{TFG}. Se ha organizado en seis fases, que se muestran por quincenas en la
+Figura~\ref{fig:cronograma}:
+
+\begin{description}
+  \item[F1. Formación y entorno (40\,h).] Zephyr, devicetree, Kconfig y west,
+    con ejemplos en el kit RISC-V y en la placa de HMS Networks.
+  \item[F2. OSAL e integración continua (50\,h).] \acs{OSAL} sobre Zephyr,
+    compilación de las dos placas en la integración continua y conexión con las
+    pruebas en hardware.
+  \item[F3. Controladores y demostración Modbus (70\,h).]
+    Controladores \acs{I2C} y \acs{SPI} de los chips externos y aplicación de
+    demostración funcionando en RISC-V.
+  \item[F4. Portado a la placa de HMS (60\,h).] Definición de la
+    placa propia (pines, relojes y FlexSPI) y la misma aplicación en
+    Cortex-M7, sin cambios en el código común.
+  \item[F5. Almacenamiento no volátil (40\,h).] Settings/\acs{NVS}, incluido
+    el caso de la memoria \acs{QSPI} con \acs{XIP}.
+  \item[F6. Documentación y memoria (40\,h).] Guía para añadir una placa nueva
+    y memoria del \acs{TFG}, redactadas en paralelo a las demás fases.
+\end{description}
+
+El plan incluye también los hitos de evaluación de la \acs{EPS}: los informes
+inicial y de seguimiento, el documento final, el depósito y la defensa, en la
+convocatoria de febrero de 2027.
+
+\pending{Ajustar en figuras/cronograma.tex las quincenas de cada fase a lo
+realmente ejecutado y las fechas oficiales de depósito y defensa de febrero de
+2027.}
 
 \begin{figure}[htbp]
   \centering
@@ -48,11 +102,9 @@ Portafoli de la \ac{EPS}.
 \subsection{Desviaciones respecto al plan inicial}
 \label{sec:desviaciones}
 
-Compara lo planificado con lo realizado. Por ejemplo: el incremento 2 se
-retrasó dos semanas porque la librería de notificaciones elegida no admitía el
-modo sin conexión; se sustituyó por otra y se recortó el incremento 3. Si una
-tarea planificada no se llegó a hacer (por ejemplo, una prueba con usuarios),
-dilo aquí y en el capítulo de pruebas.
+\pending{Comparar lo planificado con lo realizado al cerrar el proyecto: qué
+fases se retrasaron, por qué y qué se recortó. Declarar también los
+puntos opcionales del alcance que no se llegaron a hacer.}
 
 \section{Herramientas y tecnologías}
 \label{sec:herramientas}
@@ -61,6 +113,10 @@ La Tabla~\ref{tab:herramientas} recoge las herramientas utilizadas, con su
 versión exacta y el motivo de su elección. El resto de la memoria se refiere a
 ellas sin volver a describirlas.
 
+% NOTA: versiones tomadas del entorno de desarrollo (../zephyrproject y
+% ~/zephyr-sdk-1.0.1) el 8-dic-2026. Zephyr está en la rama principal
+% (4.5.99 = posterior a v4.5.0). Si al final se fija una versión estable
+% (p. ej., v4.6.0) para la entrega, actualizar esta fila y el repositorio.
 \begin{table}[htbp]
   \centering
   \caption{Herramientas y tecnologías utilizadas.}
@@ -68,63 +124,286 @@ ellas sin volver a describirlas.
   \small
   \begin{tabularx}{\textwidth}{@{}lllL@{}}
     \toprule
-    \textbf{Capa} & \textbf{Herramienta} & \textbf{Versión} & \textbf{Motivo de la elección} \\
+    \textbf{Capa} & \textbf{Herramienta} & \textbf{Versión}
+      & \textbf{Motivo de la elección} \\
     \midrule
-    Cliente        & Kotlin~\cite{doc_kotlin}          & 2.0  & Lenguaje recomendado para Android \\
-    Servidor       & Python~\cite{doc_python}          & 3.12 & Experiencia previa y ecosistema de pruebas \\
-    API            & FastAPI~\cite{doc_fastapi}        & 0.115 & Documentación automática de la \ac{API} \\
-    Datos          & PostgreSQL~\cite{doc_postgresql}  & 16   & Transacciones para evitar reservas dobles \\
-    Despliegue     & Docker~\cite{doc_docker}          & 27   & Despliegue reproducible con un solo comando \\
+    Sistema operativo & Zephyr RTOS~\cite{zephyr_intro}
+      & 4.5.99\textsuperscript{a}
+      & \acs{RTOS} objeto del proyecto (Capítulo~\ref{cap:estado}) \\
+    Espacio de trabajo & west~\cite{zephyr_intro} & 1.5.0
+      & Herramienta oficial de Zephyr para gestionar sus repositorios y
+        compilar, grabar y depurar aplicaciones \\
+    Compiladores & Zephyr SDK~\cite{zephyr_intro} & 1.0.1 (GCC 14.3.0)
+      & Incluye los compiladores para RISC-V (ESP32-C3) y Arm Cortex-M7
+        (i.MX~RT1021) \\
+    Compilación & CMake~\cite{zephyr_intro} / Ninja & 4.4.3 / 1.13.2
+      & Base del sistema de compilación de Zephyr \\
+    Lenguaje auxiliar & Python & 3.15.2
+      & Necesario para west y los \emph{scripts} de Zephyr \\
+    Control de versiones & Git & 2.56.1
+      & Historial del código y base de la integración continua \\
+    Editor & Visual Studio Code & 1.148.0
+      & \pending{motivo (extensiones usadas, p.\,ej., Espressif, MCUXpresso)} \\
+    Integración continua & \pending{herramienta} & \pending{versión}
+      & \pending{motivo (p.\,ej., banco de pruebas de HMS)} \\
+    Depuración (NXP) & \pending{sonda/herramienta} & \pending{versión}
+      & \pending{motivo} \\
+    Analizador lógico & \pending{software} & \pending{versión}
+      & \pending{motivo} \\
     \bottomrule
   \end{tabularx}
+  \par\vspace{2pt}{\footnotesize \textsuperscript{a}\,Rama principal de
+    desarrollo, posterior a la versión 4.5.0.\par}
   \fuente{Elaboración propia.}
 \end{table}
-
-% GUÍA: la versión debe ser la que REALMENTE usaste (mírala en tu proyecto).
-% Justifica por adecuación al problema, no por popularidad
-% («lo usa la empresa X» no es un motivo técnico).
 
 \section{Viabilidad económica}
 \label{sec:viabilidad-economica}
 
-La Tabla~\ref{tab:presupuesto} estima el coste del proyecto. El coste de
-personal se calcula con las horas reales de dedicación (un \ac{TFG} de 15 ECTS
-supone unas 375 horas) y un coste por hora de referencia; el equipo se imputa
-por amortización durante los meses de uso.
+Este apartado estima el coste de desarrollar la plataforma común objeto de este
+trabajo. No incluye el coste de que HMS Networks la adopte después en sus
+productos: la migración de productos queda fuera del alcance
+(Sección~\ref{sec:alcance}), y ese coste dependerá del número de productos que
+se migren y lo asumirá el personal de la empresa.
+
+\subsection{Coste de personal}
+\label{sec:coste-personal}
+
+La dedicación del proyecto es de 300 horas, las correspondientes a los 12
+créditos ECTS del \acs{TFG}. Para valorarlas se han usado tres criterios:
+
+\begin{description}
+  \item[Salario de referencia.] Se toma el XIX Convenio colectivo estatal de
+    empresas de consultoría, tecnologías de la información y estudios de
+    mercado~\cite{convenio_consultoria2025}, en su Área~3 (desarrollo de
+    software, programación y explotación de sistemas), Grupo~C, Nivel~3, que
+    corresponde a personas con los conocimientos necesarios y poca experiencia
+    profesional. Su salario anual para 2026 es de \num{24105.37}~€ (salario base
+    y plus convenio, en 14 pagas) para una jornada de \num{1800} horas anuales,
+    es decir, \num{13.39}~€/h.
+  \item[Coste para la empresa.] Al salario se le suman las cotizaciones a cargo
+    de la empresa en 2026 para un contrato indefinido: 23,60\,\% por
+    contingencias comunes, 5,50\,\% por desempleo, 0,20\,\% al Fondo de
+    Garantía Salarial, 0,60\,\% por formación profesional y 0,75\,\% pPiensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercadoor el
+    mecanismo de equidad intergeneracional~\cite{orden_cotizacion2026}, en total
+    un 30,65\,\%. El coste resultante es de \num{17.50}~€/h. No se incluye la
+    cotización por accidentes de trabajo y enfermedades profesionales, que
+    depende de la actividad de la empresa.
+  % RELLENAR: tarifa €/h que cobraría una empresa externa por desarrollar
+  % firmware embebido, con su fuente (\cite{...}). Ej.: «Según ..., la tarifa
+  % media de un servicio externo de desarrollo de firmware es de XX €/h.»
+  \item[Coste de mercado.] \pending{Tarifa horaria de mercado (€/h) con fuente.}
+\end{description}
+
+El convenio se usa como referencia pública del sector; el convenio aplicable a
+HMS Networks y sus condiciones salariales pueden ser distintos. La
+Tabla~\ref{tab:coste-personal} resume el coste de personal con cada criterio.
 
 \begin{table}[htbp]
-  \centering
-  \caption{Presupuesto estimado del proyecto (datos de ejemplo).}
-  \label{tab:presupuesto}
+  \centeringPiensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercado
+  \caption{Coste de personal del proyecto según el criterio de valoración.}
+  \label{tab:coste-personal}
   \begin{tabular}{@{}lrrr@{}}
     \toprule
-    \textbf{Concepto} & \textbf{Cantidad} & \textbf{Coste/ud. (€)} & \textbf{Total (€)} \\
+    \textbf{Criterio} & \textbf{€/h} & \textbf{Horas} & \textbf{Total (€)} \\
     \midrule
-    Horas de desarrollo                    & 375 h    & 20          & \num{7500} \\
-    Portátil (amortización 9/48 meses)     & 1        & \num{1200}  & 225 \\
-    Móvil de pruebas (amortización 9/36)   & 1        & 300         & 75 \\
-    Servidor en la nube                    & 6 meses  & 10          & 60 \\
-    Licencias de software                  & ---      & ---         & 0 \\
-    \midrule
-    \textbf{Total}                         &          &             & \textbf{\num{7860}} \\
+    Salario de referencia & \num{13.39} & 300 & \num{4017.00} \\
+    Coste para la empresa & \num{17.50} & 300 & \num{5250.00} \\
+    % RELLENAR: €/h de mercado y total = €/h x 300
+    Coste de mercado      & \pending{€/h} & 300 & \pending{total} \\
     \bottomrule
   \end{tabular}
-  \fuente{Elaboración propia.}
+  \fuente{Elaboración propia a partir de~\cite{convenio_consultoria2025,orden_cotizacion2026}.}
 \end{table}
+
+\subsection{Coste de material}Piensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercado  
+\label{sec:coste-material}
+
+La Tabla~\ref{tab:coste-material} recoge el material utilizado. Los equipos de
+uso general se imputan por amortización durante los meses de uso del proyecto,
+con una vida útil de 48 meses. La placa de HMS Networks con el procesador
+i.MX~RT1021 la ha cedido la empresa y no se imputa al proyecto. El software
+utilizado es libre o gratuito; en particular, Zephyr se distribuye bajo la
+licencia Apache~2.0~\cite{zephyr_intro}.
+
+% RELLENAR (Tabla de material):
+%   - Portátil: Imputado = Precio x meses de uso / 48.
+%   - Analizador lógico y otros: una fila por elemento (modelo y precio con
+%     IVA), con su fuente (factura o tienda). Si es material de la empresa,
+%     pon «Cedido» y «---» como en la placa de HMS. Si es tuyo y de uso
+%     general, amortízalo como el portátil; si es solo para el proyecto,
+%     impútalo entero.
+%   - Total = suma de la columna «Imputado».
+\begin{table}[htbp]
+  \centering
+  \caption{Coste de material del proyecto (precios con IVA).}
+  \label{tab:coste-material}
+  \begin{tabularx}{\textwidth}{@{}Lrr@{}}
+    \toprule
+    \textbf{Concepto} & \textbf{Precio (€)} & \textbf{Imputado (€)} \\
+    \midrule
+    Placa ESP32-C3-DevKitM-1~\cite{digikey_esp32c3} & \num{8.59} & \num{8.59} \\
+    Placa de HMS Networks (i.MX~RT1021) & Cedida & --- \\
+    Portátil propio, \pending{modelo} (amortización \pending{meses}/48)
+      & \pending{precio} & \pending{imputado} \\
+    Analizador lógico, \pending{modelo} & \pending{precio} & \pending{imputado} \\
+    Depurador, \pending{modelo} & \pending{precio} & \pending{imputado} \\
+    Adaptador USB a RS-485, \pending{modelo} & \pending{precio} & \pending{imputado} \\
+    Software (Zephyr y herramientas libres) & 0 & 0 \\
+    \midrule
+    \textbf{Total} & & \pending{suma} \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de las fuentes citadas (consulta: diciembre de 2026).}
+\end{table}
+
+\subsection{Coste total}
+\label{sec:coste-total}
+
+La Tabla~\ref{tab:coste-total} suma el coste de personal y el de material con
+cada criterio de valoración.
+
+% RELLENAR: Material = total de la Tabla de material (igual en las tres filas).
+%           Total = Personal + Material.
+\begin{table}[htbp]
+  \centering
+  \caption{Coste total del proyecto según el criterio de valoración.}
+  \label{tab:coste-total}
+  \begin{tabular}{@{}lrrr@{}}
+    \toprule
+    \textbf{Criterio} & \textbf{Personal (€)} & \textbf{Material (€)}
+      & \textbf{Total (€)} \\
+    \midrule
+    Salario de referencia & \num{4017.00} & \pending{material} & \pending{total} \\
+    Coste para la empresa & \num{5250.00} & \pending{material} & \pending{total} \\
+    Coste de mercado      & \pending{personal} & \pending{material} & \pending{total} \\
+    \bottomrule
+  \end{tabular}
+  \fuente{Elaboración propia a partir de las Tablas~\ref{tab:coste-personal}
+    y~\ref{tab:coste-material}.}
+\end{table}
+
+% RELLENAR: una o dos frases que interpreten el total (p.\,ej., qué criterio
+% refleja mejor el coste real para HMS y por qué).
 
 \section{Viabilidad legal}
 \label{sec:viabilidad-legal}
 
-Indica qué normativa afecta al proyecto y cómo se cumple. Si se tratan datos
-personales, aplica el \ac{RGPD}~\cite{rgpd2016} y la ley orgánica española de
-protección de datos~\cite{lopdgdd2018}: qué datos se guardan, con qué base
-legal, durante cuánto tiempo y cómo se protegen. Revisa también las licencias de
-las librerías que usas (y la que eliges para tu código) y, en una aplicación,
-las pautas de accesibilidad~\cite{wcag22}.
+\subsection{Licencias del software}
+\label{sec:licencias}
+
+Zephyr se distribuye en su conjunto bajo la licencia Apache~2.0, aunque
+reutiliza un pequeño número de paquetes, \emph{scripts} y otros ficheros cubiertos
+por otras licencias, que el proyecto declara de forma centralizada~\cite{zephyr_licensing}.
+Lo mismo ocurre con los módulos que aportan las \acs{HAL} de los fabricantes: el
+de Espressif se distribuye bajo la licencia Apache~2.0~\cite{hal_espressif}, y el
+de NXP incluye una licencia BSD de tres cláusulas~\cite{hal_nxp}. Ambas son
+licencias permisivas que permiten el uso del código en productos comerciales.
+
+La licencia Apache~2.0 permite reproducir y distribuir el trabajo, con o sin
+modificaciones, siempre que se entregue una copia de la licencia, se marquen de
+forma visible los ficheros modificados, se conserven los avisos de derechos de
+autor, patentes, marcas y atribución del código original y, si lo hay, se
+incluya el contenido del fichero \texttt{NOTICE}. Además, cada contribuidor
+concede una licencia de patentes perpetua, mundial, gratuita y libre de
+\emph{royalties} sobre su contribución~\cite{apache2}.
+
+El código desarrollado en este trabajo se publica como código abierto bajo la
+licencia \pending{licencia elegida para ZephyrSystem (p.\,ej., Apache~2.0, la
+misma que Zephyr)}. Las contribuciones que se envíen al propio proyecto Zephyr
+deben seguir el proceso del \emph{Developer Certificate of Origin} (\acsu{DCO}):
+cada \emph{commit} incluye una línea \texttt{Signed-off-by} con la que su autor
+certifica que tiene derecho a aportar ese código bajo la licencia del
+proyecto~\cite{zephyr_contrib}.
+
+\subsection{Confidencialidad}
+\label{sec:confidencialidad}
+
+\pending{Confirmar con HMS Networks si existe un acuerdo de confidencialidad y
+qué puede publicarse en la memoria y en el repositorio (esquemas y datos de la
+placa propia, código interno, nombres de productos).}
+
+\subsection{Protección de datos}
+\label{sec:proteccion-datos}
+
+La plataforma y la aplicación de demostración no recogen ni tratan datos
+personales, por lo que no les resulta de aplicación el Reglamento General de
+Protección de Datos (\acsu{RGPD})~\cite{rgpd2016}.
+
+\subsection{Normativa de producto}
+\label{sec:normativa-producto}
+
+Este trabajo no comercializa ni certifica ningún producto
+(Sección~\ref{sec:alcance}), pero los productos de HMS Networks que se
+construyan sobre esta plataforma sí estarán sujetos a normativa europea de
+producto. Si incorporan comunicación inalámbrica, como el Wi-Fi o el Bluetooth
+de los ESP32, les afectará la Directiva de equipos radioeléctricos
+(\acsu{RED}), que establece el marco regulador para comercializar equipos
+radioeléctricos y fija requisitos esenciales de seguridad y salud,
+compatibilidad electromagnética y uso eficiente del espectro
+radioeléctrico~\cite{ec_red}.
+
+Además, el Reglamento de Ciberresiliencia (\acsu{CRA}) protege a consumidores y
+empresas que adquieren productos de hardware o software con elementos digitales,
+con requisitos que abarcan su planificación, diseño, desarrollo y mantenimiento,
+y obliga a los fabricantes a gestionar las vulnerabilidades durante todo el
+ciclo de vida del producto. Entró en vigor el 10 de diciembre de 2024; sus
+obligaciones de notificación se aplican desde el 11 de septiembre de 2026, y las
+obligaciones principales, desde el 11 de diciembre de 2027~\cite{ec_cra}. El
+cumplimiento de ambas normas queda como trabajo futuro, al llevar la plataforma
+a productos reales.
 
 \section{Sostenibilidad e impacto social}
 \label{sec:sostenibilidad}
 
-Valora brevemente el impacto social, económico y ambiental de la solución: a
-quién beneficia, qué recursos consume (por ejemplo, energía del servidor o
-batería del móvil) y con qué Objetivos de Desarrollo Sostenible se relaciona.
+\textbf{Impacto económico.} El objetivo del proyecto es que el firmware de HMS
+Networks deje de estar atado a un procesador y a un sistema operativo concretos.
+Separar el software dependiente del hardware del resto reduce el periodo de
+desarrollo de nuevos sistemas y aumenta la reutilización del
+software~\cite{peng2012uhal}, de modo que un cambio de componente, motivado por
+ejemplo por problemas de suministro (Sección~\ref{sec:soberania}), no obliga a
+reescribir la aplicación.
+
+\textbf{Impacto ambiental.} Las pasarelas de HMS Networks se emplean en la
+automatización de edificios, sobre todo en climatización. Alrededor del 40\,\%
+de la energía consumida en la Unión Europea se utiliza en edificios, y la
+Directiva de eficiencia energética de los edificios introduce requisitos de
+automatización y control para los edificios no residenciales~\cite{ec_epbd}.
+Una plataforma común facilita llevar estas funciones a nuevos productos y
+procesadores. El impacto del propio desarrollo es reducido: se ha trabajado con
+placas de evaluación de bajo consumo y con un portátil.
+
+\textbf{Impacto social.} El código se publica como código abierto
+(Sección~\ref{sec:licencias}), por lo que cualquier empresa o persona puede
+reutilizarlo. Además, al construirse sobre Zephyr y validarse en RISC-V, el
+proyecto apoya dos ecosistemas abiertos que la Unión Europea vincula a su
+soberanía digital (Sección~\ref{sec:soberania}).
+
+La Tabla~\ref{tab:ods} relaciona el proyecto con las metas de los Objetivos de
+Desarrollo Sostenible (\acsu{ODS}) de Naciones Unidas a las que contribuye.
+
+\begin{table}[htbp]
+  \centering
+  \caption{Relación del proyecto con los Objetivos de Desarrollo Sostenible.}
+  \label{tab:ods}
+  \small
+  \begin{tabularx}{\textwidth}{@{}lLL@{}}
+    \toprule
+    \textbf{ODS} & \textbf{Meta} & \textbf{Relación con el proyecto} \\
+    \midrule
+    7~\cite{un_sdg7} & 7.3: de aquí a 2030, duplicar la tasa mundial de mejora
+      de la eficiencia energética.
+      & Plataforma para pasarelas de automatización y climatización de
+        edificios. \\
+    9~\cite{un_sdg9} & 9.4: modernizar la infraestructura y reconvertir las
+      industrias para que sean sostenibles, con un uso más eficiente de los
+      recursos.
+      & Reutilización del firmware entre procesadores y menor esfuerzo al
+        cambiar de componente. \\
+    9~\cite{un_sdg9} & 9.5: aumentar la investigación científica y mejorar la
+      capacidad tecnológica de los sectores industriales.
+      & Adopción de Zephyr y RISC-V en la empresa y publicación del código. \\
+    \bottomrule
+  \end{tabularx}
+  \fuente{Elaboración propia a partir de~\cite{un_sdg7,un_sdg9}.}
+\end{table}
