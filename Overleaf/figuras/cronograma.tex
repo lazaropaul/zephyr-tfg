@@ -3,12 +3,13 @@
 %  Se usa en la memoria (Cap. 3) y en los informes inicial y de seguimiento:
 %  así el plan es el mismo en todos los documentos.
 %  - Una columna = una quincena (granularidad uniforme; no la mezcles).
-%  - El plan llega SIEMPRE hasta el depósito y la defensa reales.
+%  - Columnas: 1-2 nov 2026 | 3-4 dic | 5-6 ene 2027 | 7-8 feb.
+%  - Mismas fases y nombres que la Sección «Planificación temporal»
+%    (propuesta del proyecto: 300 h, ~37 h por quincena).
 %  - progress=NN (opcional) marca el avance de una tarea en el seguimiento.
-%  - Ajusta los meses y las fechas al calendario oficial del curso.
 % =====================================================================
 \begin{ganttchart}[
-    x unit=0.45cm, y unit chart=0.52cm, y unit title=0.55cm,
+    x unit=1.1cm, y unit chart=0.52cm, y unit title=0.55cm,
     vgrid={*1{draw=black!10}}, hgrid,
     title label font=\scriptsize\bfseries, title height=1,
     bar label font=\footnotesize, group label font=\footnotesize\bfseries,
@@ -18,25 +19,23 @@
     milestone/.append style={fill=BrickRed, draw=BrickRed},
     progress label text={}, bar incomplete/.append style={fill=RoyalBlue!15},
     bar height=0.55, group height=0.3, milestone height=0.55,
-  ]{1}{20}
-  \gantttitle{Oct}{2} \gantttitle{Nov}{2} \gantttitle{Dic}{2} \gantttitle{Ene}{2}
-  \gantttitle{Feb}{2} \gantttitle{Mar}{2} \gantttitle{Abr}{2} \gantttitle{May}{2}
-  \gantttitle{Jun}{2} \gantttitle{Jul}{2} \\
-  \ganttgroup{F1. Análisis}{1}{6} \\
-  \ganttbar{Propuesta y estado del arte}{1}{4} \\
-  \ganttbar{Requisitos}{4}{6} \\
-  \ganttgroup{F2. Diseño e implementación}{6}{15} \\
-  \ganttbar{Diseño de la arquitectura}{6}{7} \\
-  \ganttbar{Incremento 1: reservas}{8}{10} \\
-  \ganttbar{Incremento 2: tiempo real}{11}{13} \\
-  \ganttbar{Incremento 3: notificaciones}{14}{15} \\
-  \ganttgroup{F3. Validación y cierre}{14}{20} \\
-  \ganttbar{Pruebas y validación}{14}{17} \\
-  \ganttbar{Redacción de la memoria}{3}{18} \\
-  \ganttgroup{Hitos de evaluación}{3}{20} \\
-  \ganttmilestone{Informe inicial (sem. 4-6)}{3} \\
-  \ganttmilestone{Informe de seguimiento (sem. 10-12)}{6} \\
-  \ganttmilestone{Documento final ($\geq$3 sem. antes)}{17} \\
-  \ganttmilestone{Depósito ($\geq$5 días hábiles antes)}{19} \\
-  \ganttmilestone{Defensa}{20}
+  ]{1}{8}
+  \gantttitle{2026}{4} \gantttitle{2027}{4} \\
+  \gantttitle{Nov}{2} \gantttitle{Dic}{2} \gantttitle{Ene}{2}
+  \gantttitle{Feb}{2} \\
+  \ganttbar{F1. Formación y entorno (40 h)}{1}{1} \\
+  \ganttbar{F2. OSAL e integración continua (50 h)}{2}{3} \\
+  \ganttbar{F3. Controladores y demostración Modbus (70 h)}{3}{5} \\
+  \ganttbar{F4. Portado a la placa de HMS (60 h)}{5}{6} \\
+  \ganttbar{F5. Almacenamiento no volátil (40 h)}{6}{7} \\
+  \ganttbar{F6. Documentación y memoria (40 h)}{1}{8} \\
+  \ganttmilestone{Reuniones de seguimiento}{1}
+    \ganttmilestone{}{2} \ganttmilestone{}{3} \ganttmilestone{}{4}
+    \ganttmilestone{}{5} \ganttmilestone{}{6} \ganttmilestone{}{7} \\
+  \ganttgroup{Hitos de evaluación}{3}{8} \\
+  \ganttmilestone{Informe inicial}{3} \\
+  \ganttmilestone{Informe de seguimiento}{5} \\
+  \ganttmilestone{Documento final}{7} \\
+  \ganttmilestone{Depósito}{8} \\
+  \ganttmilestone{Defensa}{8}
 \end{ganttchart}
