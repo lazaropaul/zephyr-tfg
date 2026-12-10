@@ -23,7 +23,7 @@ Los requisitos se obtuvieron de la propuesta del proyecto elaborada con la
 empresa, que fija el alcance (Sección~\ref{sec:alcance}) y los criterios de
 aceptación de la plataforma. Cada requisito tiene un identificador que se usa
 en las pruebas del Capítulo~\ref{cap:pruebas}. La Tabla~\ref{tab:rf} recoge
-los requisitos funcionales y la Tabla~\ref{tab:rnf}, los no funcionales; la
+los requisitos funcionales y la Tabla~\ref{tab:rnf}, los no funcionales, la
 última columna indica el objetivo de la Sección~\ref{sec:objetivos} al que
 contribuye cada uno.
 
@@ -54,7 +54,7 @@ contribuye cada uno.
     \multicolumn{3}{@{}l}{\emph{Controladores de chips externos}} \\
     RF-06 & La plataforma deberá incluir un controlador para el expansor de
       entradas y salidas PCA9535 sobre la \acs{API} \acs{I2C} de Zephyr. & \ref{obj:drivers} \\
-    RF-07 & La plataforma deberá permitir controlar un LED RGB y leer el
+   RF-07 & La plataforma deberá permitir controlar un LED RGB y leer el
       estado de los botones. & \ref{obj:drivers} \\
     RF-08 & La plataforma deberá permitir leer y escribir una memoria flash
       externa sobre la \acs{API} \acs{SPI} de Zephyr. & \ref{obj:drivers} \\
@@ -119,24 +119,22 @@ y~\ref{cap:pruebas}.
 \label{sec:arquitectura}
 
 La Figura~\ref{fig:arquitectura} muestra la arquitectura en capas de una
-aplicación construida sobre la plataforma. De arriba abajo:
+aplicación construida sobre la plataforma, empezando desde arriba hasta abajo:
 
 \begin{description}
   \item[Aplicación.] Cada producto, o en este trabajo la aplicación de
-    demostración, es una aplicación de Zephyr con tres ficheros propios: un
+    demostración, es una aplicación de Zephyr con tres ficheros propios, un
     manifiesto \texttt{west.yml} con la versión de cada repositorio, un
     \texttt{prj.conf} que activa los componentes que necesita y, si hace falta,
-    un \emph{overlay} de devicetree. Sustituye al proyecto de Eclipse y a la
-    librería de plataforma actuales.
+    un \emph{overlay} de devicetree.
   \item[ZephyrSystem.] Repositorio nuevo y compartido entre productos, que se
-    incluye como módulo de Zephyr. Contiene las placas propias
+    incluye como módulo de Zephyr, contiene las placas propias
     (\texttt{boards/}), los controladores de chips externos (\texttt{drivers/}),
     la \acs{OSAL} (\texttt{osal/}) y el almacenamiento no volátil
     (\texttt{storage/}), con una opción de Kconfig para activar cada componente.
     Fuera de \texttt{boards/} no incluye cabeceras del fabricante (RNF-02).
   \item[Zephyr.] Núcleo, \acs{API} genéricas de controladores, Settings/\acs{NVS}
-    y el subsistema Modbus (Sección~\ref{sec:zephyr}). Se usa la versión
-    publicada, sin modificaciones.
+    y el subsistema Modbus (Sección~\ref{sec:zephyr}).
   \item[HAL del fabricante.] Módulos \texttt{hal\_nxp} y \texttt{hal\_espressif}.
     Son por fabricante, no por arquitectura, y los descarga west junto con
     Zephyr.
@@ -144,9 +142,9 @@ aplicación construida sobre la plataforma. De arriba abajo:
     Networks con i.MX~RT1021 (Cortex-M7).
 \end{description}
 
-La aplicación solo usa las \acs{API} de ZephyrSystem y de Zephyr; la elección
+La aplicación solo usa las \acs{API} de ZephyrSystem y de Zephyr, la elección
 de placa, de \acs{HAL} y de componentes se hace por configuración en el momento
-de compilar. Así, el mismo código se compila para la placa de HMS o para el kit
+de compilar, así el mismo código se compila para la placa de HMS o para el kit
 RISC-V cambiando solo la placa de destino (RNF-01).
 
 \begin{figure}[htbp]
@@ -193,10 +191,10 @@ RISC-V cambiando solo la placa de destino (RNF-01).
 
 Hoy cada familia de microcontroladores de la empresa necesita su propia
 librería de plataforma. El motivo es que FreeRTOS no incluye un modelo de
-controladores común: su repositorio oficial contiene únicamente el núcleo y sus
+controladores común, su repositorio oficial contiene únicamente el núcleo y sus
 adaptaciones a cada arquitectura~\cite{freertos_kernel}, y los controladores
 los aporta el \acs{SDK} de cada fabricante, con una \acs{API} distinta en cada
-caso. Zephyr, en cambio, incluye \acs{API} genéricas de
+caso. En cambio Zephyr incluye \acs{API} genéricas de
 controladores, describe el hardware fuera del código mediante devicetree e
 integra servicios como el almacenamiento, la red, el USB o el cargador de
 arranque~\cite{zephyr_intro}. La Tabla~\ref{tab:zephyr-freertos} resume las
@@ -247,6 +245,6 @@ añadirlo a cada producto. Cada placa física tiene su definición en
 configuración. Los repositorios que ya existen en la empresa (Core,
 IntesisController y las pilas de protocolos) podrán incorporarse más adelante
 como módulos de Zephyr añadiendo un \texttt{zephyr/module.yml} y un
-\texttt{CMakeLists.txt}, sin reescribirlos. En este trabajo basta con
-ZephyrSystem y una aplicación de demostración con su \texttt{west.yml}; ningún
+\texttt{CMakeLists.txt}, sin reescribirlos, en este trabajo basta con
+ZephyrSystem y una aplicación de demostración con su \texttt{west.yml}, ningún
 repositorio de producto se modifica (Sección~\ref{sec:alcance}).
