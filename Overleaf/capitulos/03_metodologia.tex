@@ -1,409 +1,402 @@
+\chapter{Fundamentos y estado del arte}
+\label{cap:estado}
+
+Este capítulo introduce los conceptos necesarios para seguir el resto de la
+memoria y analiza las soluciones existentes, con el fin de identificar el hueco
+que cubre este trabajo.
+
 % =====================================================================
-%  CAPÍTULO 3 · METODOLOGÍA, PLANIFICACIÓN Y VIABILIDAD
-%  Función: explicar CÓMO se ha trabajado y justificarlo.
-%  Reglas clave:
-%   - Justifica la metodología (por qué esta) y que su nombre corresponda al
-%     proceso real («iterativa» solo si de verdad hubo iteraciones).
-%   - Un ÚNICO plan: mismo número de fases y nombres en texto y Gantt.
-%   - El plan llega hasta el depósito y la defensa, y se redacta en PASADO
-%     en la memoria final («se desarrolló», no «se desarrollará»).
-%   - Explica las desviaciones: lo planificado que no se hizo se declara.
-%   - El stack se presenta UNA sola vez (aquí), con versión exacta y cita.
-%   - El Portafoli evalúa la viabilidad económica y legal y la sostenibilidad.
-% =====================================================================
-\chapter{Metodología, planificación y viabilidad}
-\label{cap:metodologia}
+\section{Conceptos fundamentales}
+\label{sec:conceptos}
 
-Este capítulo describe la metodología seguida, la planificación temporal real
-del proyecto, las herramientas utilizadas y el análisis de su viabilidad.
+\subsection{Sistemas embebidos y microcontroladores}
+\label{sec:embebidos}
 
-\section{Metodología de desarrollo}
-\label{sec:metodologia}
+Un sistema embebido es un sistema basado en microprocesadores/microcontroladores que se diseña con
+la intención de controlar una función o un conjunto concreto de
+funciones~\cite{heath2002embedded}. A diferencia de un ordenador convencional,
+no está pensado para que el usuario final lo programe, se pueden elegir
+configuraciones que varían ligeramente su funcionamiento, pero no puede
+reemplazar el software que lo compone. Un ejemplo claro es la centralita del
+sistema antibloqueo de frenos (\acsu{ABS}) de un coche, cuando el ABS tiene que
+actuar, el sistema se dedica única y exclusivamente a detectar el bloqueo de las
+ruedas y a activar el antibloqueo de inmediato, sin retardos ni errores.
 
-El proyecto se ha desarrollado siguiendo un modelo iterativo e incremental.
-Aunque estos enfoques difieren en aspectos como la duración de cada iteración,
-todos comparten un rasgo común: evitar un proceso secuencial de una sola pasada,
-guiado por documentos y con fases cerradas. En este contexto, «iterativo» no
-implica únicamente revisar trabajo ya hecho, sino también avanzar de forma
-evolutiva~\cite{larman2003iid}.
+Podríamos decir que un ordenador convencional tiene el objetivo de ser más usable
+y flexible, mientras que un sistema embebido és mucho más rígido en cuanto usabilidad, pero tiene el objetivo de ejecutar con
+excelencia una sola funcionalidad.
 
-Cada fase del proyecto constituye un incremento que añade un componente a la
-plataforma sobre lo construido en las fases anteriores. Además, se ha seguido el
-concepto de iteraciones guiadas por el riesgo que formalizó el modelo en espiral
-de Boehm, con un paso explícito de evaluación de riesgos en cada
-iteración~\cite{larman2003iid}. El riesgo principal del proyecto es la
-definición de la placa propia de HMS Networks con i.MX~RT1021 y el
-almacenamiento en memoria \acs{QSPI} con \acs{XIP}; para mitigarlo, si esa fase
-se retrasa, la placa de evaluación MIMXRT1020-EVK sirve de apoyo para seguir
-avanzando mientras se resuelve. Ya Royce justificaba un modelo piloto previo
-cuando el proyecto contiene elementos novedosos y factores
-desconocidos~\cite{larman2003iid}; una planificación en cascada habría retrasado
-la detección de estos problemas hasta la fase de integración.
+\pending{Explicar qué es un microcontrolador (el título lo promete) y añadir un
+elemento visual, p.\,ej.\ diagrama de bloques CPU/memoria/periféricos.}
 
-Para gestionar el trabajo dentro de cada incremento se ha utilizado Kanban, una
-estrategia para optimizar el flujo de valor a través de un proceso que combina
-tres prácticas: definir y visualizar el flujo de trabajo, gestionar activamente
-los elementos que lo recorren y mejorarlo de forma continua. El flujo se
-visualiza en un tablero Kanban, y el número de elementos en curso debe limitarse
-de forma explícita (límite \acsu{WIP}). La propia guía de Kanban indica que este
-puede y debe utilizarse para complementar otros enfoques de
-entrega~\cite{kanbanguide2025}, lo que permite combinarlo con el desarrollo
-incremental descrito.
+\subsection{Sistemas operativos en tiempo real}
+\label{sec:rtos}
 
-Al final de cada fase, el tutor de la empresa ha revisado los criterios de
-aceptación de la plataforma (Sección~\ref{sec:requisitos}), y el avance se ha
-revisado con la dirección del trabajo en reuniones de seguimiento quincenales.
+Los sistemas operativos de tiempo real (\acsu{RTOS}) proporcionan soporte básico
+para la planificación, la gestión de recursos, la sincronización, la
+comunicación, la temporización precisa y la E/S. Los
+\acs{RTOS} han evolucionado desde sistemas especializados de uso único hasta una
+amplia variedad de sistemas operativos de propósito más general (como las
+variantes de tiempo real de Linux). También hemos visto una evolución desde
+\acs{RTOS} completamente predecibles, que dan soporte a aplicaciones críticas
+para la seguridad, hasta otros que dan soporte a aplicaciones de tiempo real no
+estricto (\emph{soft real-time}). Dicho soporte incluye el concepto de calidad
+de servicio (\acsu{QoS}) para sistemas de tiempo real abiertos, aplicado a
+menudo a aplicaciones multimedia y a sistemas de tiempo real distribuidos,
+grandes y complejos. Los investigadores en sistemas operativos de tiempo real
+han desarrollado nuevas ideas y paradigmas que mejoran los sistemas operativos
+tradicionales para hacerlos más eficientes y predecibles. Algunas de estas ideas
+se encuentran ya en sistemas operativos tradicionales, y muchas otras se
+encuentran en la amplia variedad de \acs{RTOS} presentes hoy en el mercado. El
+mercado de los \acs{RTOS} incluye muchos núcleos propietarios, núcleos basados
+en composición y versiones de tiempo real de sistemas operativos populares como
+Linux y Windows NT. Muchos estándares de la industria se han visto influidos por
+la investigación en \acs{RTOS}, entre ellos las extensiones de tiempo real de
+\acsu{POSIX}, la \emph{Real-Time Specification for Java}, OSEK (estándar de
+\acs{RTOS} para automoción), Ada83 y Ada95.~\cite{stankovic2004rtos}
 
-\pending{Describir el tablero real: herramienta (p.\,ej.\ GitHub Projects,
-Jira), columnas, límite WIP y frecuencia de las reuniones de seguimiento.}
+\subsection{Capas de abstracción}
+\label{sec:abstraccion}
 
-\section{Planificación temporal}
-\label{sec:planificacion}
+Portar un sistema operativo o una aplicación a una nueva arquitectura de
+hardware requiere mucho esfuerzo de ajuste, modificación y depuración. Para
+mejorar la portabilidad y la reutilización, el software se separa generalmente
+en una capa dependiente del hardware, denominada capa de abstracción de hardware
+(\acsu{HAL}), y varias capas independientes del hardware, que incluyen el
+sistema operativo y la aplicación.
 
-El proyecto se ha desarrollado entre noviembre de 2026 y febrero de 2027, con
-una dedicación de 300 horas, las correspondientes a los 12 créditos ECTS del
-\acs{TFG}. Se ha organizado en seis fases, que se muestran por quincenas en la
-Figura~\ref{fig:cronograma}:
+La \acs{HAL} se sitúa entre el hardware y el sistema operativo y oculta a las
+capas superiores los detalles de la plataforma~\cite{peng2012uhal}, este incluye todo
+el software que depende directamente del hardware, como el código de arranque,
+el cambio de contexto o el acceso a recursos como la \acsu{MMU} o los
+temporizadores, y ofrece interfaces de programación (\acsu{API}) para la gestión
+de interrupciones, la E/S o la memoria. A diferencia de un
+controlador de dispositivo (\emph{driver}), que se limita a abstraer un
+dispositivo de E/S, la \acs{HAL} abarca también el cambio de contexto y las
+interrupciones~\cite{yoo2003hal}.
 
-\begin{description}
-  \item[F1. Formación y entorno (40\,h).] Zephyr, devicetree, Kconfig y west,
-    con ejemplos en el kit RISC-V y en la placa de HMS Networks.
-  \item[F2. OSAL e integración continua (50\,h).] \acs{OSAL} sobre Zephyr,
-    compilación de las dos placas en la integración continua y conexión con las
-    pruebas en hardware.
-  \item[F3. Controladores y demostración Modbus (70\,h).]
-    Controladores \acs{I2C} y \acs{SPI} de los chips externos y aplicación de
-    demostración funcionando en RISC-V.
-  \item[F4. Portado a la placa de HMS (60\,h).] Definición de la
-    placa propia (pines, relojes y FlexSPI) y la misma aplicación en
-    Cortex-M7, sin cambios en el código común.
-  \item[F5. Almacenamiento no volátil (40\,h).] Settings/\acs{NVS}, incluido
-    el caso de la memoria \acs{QSPI} con \acs{XIP}.
-  \item[F6. Documentación y memoria (40\,h).] Guía para añadir una placa nueva
-    y memoria del \acs{TFG}, redactadas en paralelo a las demás fases.
-\end{description}
+El software diseñado sobre las \acs{API} de la \acs{HAL} es portable a cualquier
+arquitectura sobre la que estas puedan implementarse, lo que
+reduce el tiempo de desarrollo y de salida al mercado y aumenta la
+reutilización, sin embargo, las \acs{HAL} integradas en un
+sistema operativo suelen ser específicas de él y, por tanto, no
+reutilizables~\cite{peng2012uhal}~\cite{yoo2003hal}.
 
-El plan incluye también los hitos de evaluación de la \acs{EPS}: los informes
-inicial y de seguimiento, el documento final, el depósito y la defensa, en la
-convocatoria de febrero de 2027.
+Por encima del sistema operativo, las capas de abstracción del sistema operativo
+(\acsu{OSAL}) encapsulan en \acs{API} comunes las funciones de sistema que
+ofrece cualquier sistema operativo, lo que facilita portar el código entre
+plataformas~\cite{zephyr_osal}.
 
-\pending{Ajustar en figuras/cronograma.tex las quincenas de cada fase a lo
-realmente ejecutado y las fechas oficiales de depósito y defensa de febrero de
-2027.}
+La Figura~\ref{fig:capas-abstraccion} resume esta organización en capas, la
+\acs{HAL} es la capa de software dependiente del hardware, mientras que el
+sistema operativo, la \acs{OSAL} y la aplicación son capas independientes del
+hardware~\cite{peng2012uhal}.
 
 \begin{figure}[htbp]
   \centering
-  \input{figuras/cronograma}
-  \caption{Planificación temporal del proyecto (por quincenas).}
-  \label{fig:cronograma}
-  \fuente{Elaboración propia.}
+  \begin{tikzpicture}[
+      node distance=1.5mm,
+      capa/.style={draw, rounded corners=2pt, text width=8cm,
+                   minimum height=1.1cm, align=center, font=\small},
+      llave/.style={decorate, decoration={brace, amplitude=6pt}, thick},
+      etiqueta/.style={midway, right=9pt, align=left, font=\footnotesize}]
+    \node[capa, fill=gray!4] (app)
+      {\textbf{Aplicación}\\{\footnotesize Lógica del producto}};
+    \node[capa, fill=gray!10, below=of app] (osal)
+      {\textbf{\acs{OSAL}}\\{\footnotesize \acs{API} comunes del sistema operativo (p.\,ej., \acs{POSIX})}};
+    \node[capa, fill=gray!16, below=of osal] (rtos)
+      {\textbf{\acs{RTOS} (núcleo)}\\{\footnotesize Planificación, sincronización, temporización}};
+    \node[capa, fill=gray!26, below=of rtos] (hal)
+      {\textbf{\acs{HAL}}\\{\footnotesize Arranque, cambio de contexto, interrupciones, E/S}};
+    \node[capa, fill=gray!42, thick, below=3mm of hal] (hw)
+      {\textbf{Hardware}\\{\footnotesize CPU, \acs{MMU}, temporizadores, periféricos}};
+    \draw[llave] ([xshift=3mm]app.north east) -- ([xshift=3mm]rtos.south east)
+      node[etiqueta] {Software\\independiente\\del hardware};
+    \draw[llave] ([xshift=3mm]hal.north east) -- ([xshift=3mm]hal.south east)
+      node[etiqueta] {Software\\dependiente\\del hardware};
+  \end{tikzpicture}
+  \caption{Pila de capas de software de un sistema embebido con abstracción del
+    hardware y del sistema operativo.}
+  \label{fig:capas-abstraccion}
+  \fuente{Elaboración propia a partir de~\cite{peng2012uhal,yoo2003hal,zephyr_osal}.}
 \end{figure}
 
-\subsection{Desviaciones respecto al plan inicial}
-\label{sec:desviaciones}
+\FloatBarrier
+\subsection{Protocolos de comunicación industriales}
+\label{sec:protocolos}
 
-\pending{Comparar lo planificado con lo realizado al cerrar el proyecto: qué
-fases se retrasaron, por qué y qué se recortó. Declarar también los
-puntos opcionales del alcance que no se llegaron a hacer.}
+Las pasarelas de automatización de edificios descritas en el
+Capítulo~\ref{cap:introduccion} trabajan con varios protocolos de comunicación en
+este trabajo se utiliza Modbus para la aplicación de demostración, por lo que este se
+describe en detalle. Por otro lado, tenemos otros protocolos como BACnet y KNX que se presentan brevemente como contexto.
 
-\section{Herramientas y tecnologías}
-\label{sec:herramientas}
+Estándar serie de facto en la industria desde 1979,
+Modbus permite la comunicación de millones de dispositivos de
+automatización, actualmente se implementa mediante
+\acsu{TCP}/\acsu{IP} sobre Ethernet y mediante transmisión serie asíncrona sobre
+diversos medios como cable de cobre convencional, fibra o
+radio~\cite{modbus_app}. Este trabaja sobre la capa 7 de aplicación y en la capa 2 de enlace de datos.
 
-La Tabla~\ref{tab:herramientas} recoge las herramientas utilizadas, con su
-versión exacta y el motivo de su elección. El resto de la memoria se refiere a
-ellas sin volver a describirlas.
+Modbus es principalmente un protocolo de mensajería de capa de aplicación, situado
+en el nivel 7 del modelo \acsu{OSI}, que proporciona comunicación entre dispositivos conectados a distintos tipos de buses o redes.
 
-% NOTA: versiones tomadas del entorno de desarrollo (../zephyrproject y
-% ~/zephyr-sdk-1.0.1) el 8-dic-2026. Zephyr está en la rama principal
-% (4.5.99 = posterior a v4.5.0). Si al final se fija una versión estable
-% (p. ej., v4.6.0) para la entrega, actualizar esta fila y el repositorio.
+Pero tambien actua sobre línea serie, es decir, a través de un enlace en el que los bits se
+transmiten uno tras otro por un mismo canal (por ejemplo, RS-485), la
+especificación añade por debajo del protocolo de aplicación, situado en el nivel 2 del modelo \acs{OSI}, llamada capa de enlace, que basicamente se encarga de delimitar
+las tramas, direccionar los nodos y detectar errores. Este protocolo es de tipo
+cliente-servidor (antes denominado maestro-esclavo), un único nodo cliente envía
+peticiones explícitas a uno de los nodos servidores y procesa sus respuestas. La
+especificación define dos modos de transmisión, \acsu{RTU} y \acsu{ASCII}, y la
+interfaz física más habitual es RS-485 de dos hilos (cables)~\cite{modbus_serial}. En la
+variante Modbus TCP, todas las unidades de datos de aplicación (\acsu{ADU}) se
+envían por \acs{TCP} al puerto registrado 502~\cite{modbus_tcp}.
+
+Además de Modbus, las pasarelas de HMS Networks trabajan con otros dos protocolos
+de automatización de edificios. BACnet es el estándar global de comunicación de
+datos para redes de automatización y control de edificios, mantenido por el
+comité SSPC 135~\cite{bacnet_about}, y da soporte explícito a sistemas como la
+climatización (\acsu{HVAC}), la iluminación o el control de
+accesos~\cite{bacnet_faq}. KNX es un estándar internacional para viviendas y
+edificios inteligentes que conecta la iluminación, la calefacción, las
+persianas, la seguridad y la gestión energética~\cite{knx_what}. Ninguno de los
+dos se implementa en este trabajo (Sección~\ref{sec:alcance}), su incorporación
+sobre la plataforma queda como trabajo futuro.
+
+% =====================================================================
+\section{La arquitectura RISC-V}
+\label{sec:riscv}
+RISC-V es una arquitectura cuyo juego de instrucciones (\acsu{ISA}) se
+diseñó originalmente para dar soporte a la investigación y la docencia en
+arquitectura de computadores, pero que aspira a convertirse también en una
+arquitectura estándar, libre y abierta para implementaciones
+industriales. Entre los objetivos de su diseño figura el de
+ser una \acs{ISA} completamente abierta y disponible libremente para el mundo
+académico y la industria~\cite{riscv_unpriv}.
+
+Una \acs{ISA} RISC-V se define como un set de instrucciones entero base, este set debe estar
+presente en cualquier implementación, existen dos variantes base principales, RV32I y RV64I, que proporcionan espacios de
+direcciones de 32 y 64 bits respectivamente, y dos variantes reducidas, RV32E y
+RV64E, añadidas para dar soporte a microcontroladores pequeños y que tienen la
+mitad de registros enteros. Sobre la base se definen
+extensiones estándar: «M» añade multiplicación y división entera; «A»,
+instrucciones atómicas; «F» y «D», aritmética de coma flotante de simple y
+doble precisión, y «C», formas de 16 bits de las instrucciones más
+comunes. Las extensiones estándar las define RISC-V
+International, por ende, cualquier extensión no definida por esta organización es no
+estándar~\cite{riscv_unpriv}. Por su parte, los perfiles especifican un conjunto
+común, mucho más reducido, de opciones de la \acs{ISA} que aporta el mayor valor
+a la mayoría de los usuarios, cada perfil se construye sobre una \acs{ISA} base
+estándar más un conjunto de extensiones obligatorias, por
+ejemplo, RVA20 y RVA22, que son perfiles para procesadores de
+aplicación~\cite{riscv_profiles}.
+
+RISC-V International es la sede global, sin ánimo de lucro, del estándar abierto
+RISC-V. Se fundó en 2015 como RISC-V Foundation y hoy está
+constituida en Suiza como RISC-V International Association~\cite{riscv_about}.
+Las especificaciones de la \acs{ISA}, sus extensiones y los documentos de apoyo
+los desarrollan, ratifican y mantienen de forma colaborativa los miembros de la
+organización~\cite{riscv_ratified}, y constituyen bloques básicos abiertos y
+libres de \emph{royalties} sobre los que cualquiera puede construir sus propias
+soluciones y servicios~\cite{riscv_about}.
+
+\subsection{Concepto de ISA y ventajas de una ISA abierta}
+\label{sec:isa}
+
+Una \acs{ISA} es, en realidad, una especificación de interfaz y no una
+implementación, dice qué hace el procesador, no cómo lo hace físicamente, basicamente define lo que ve el software, como por ejemplo que instrucciones existen y como se codifican en binario, que registros hay, como se accede a memória y más. Aunque las \acs{ISA} pueden ser
+propietarias por motivos históricos o comerciales, no existe ninguna razón
+técnica de peso para la falta de \acs{ISA} libres y
+abiertas. Empresas con \acs{ISA} de éxito como ARM, IBM
+e Intel tienen patentes sobre particularidades de sus \acs{ISA} que impiden a
+otros usarlas sin licencia, las negociaciones para ello pueden durar entre 6 y 24 meses y suele tener un coste de entre 1 y 10 millones de dólares, lo que excluye al mundo académico y a
+quienes trabajan con volúmenes pequeños~\cite{asanovic2014free}.
+
+Pero el motivo por el cual se quiere fomentar el desarollo en plataformas RISC-V en este trabajo és porque las \acs{ISA} propietarias no tienen garantizada su continuidad, si una
+empresa desaparece, sus \acs{ISA} desaparecen con ella, como ocurrió con Alpha y
+VAX tras la desaparición de DEC. Por todo ello, los doctores Asanović
+y Patterson concluyen que la industria se beneficiaría de \acs{ISA} libres y
+abiertas viables, del mismo modo que el mundo se ha beneficiado del software libre de
+código abierto~\cite{asanovic2014free}.
+
+% =====================================================================
+\section{Dependencia tecnológica y soberanía digital}
+\label{sec:soberania}
+\alumnonote{No estoy seguro de si dejar este parrafo de estados unidos y china}
+
+El 7 de octubre de 2022, la Oficina de Industria y Seguridad (\acsu{BIS}) del
+Departamento de Comercio de los Estados Unidos anunció dos normas de control de
+exportaciones que restringen la capacidad de la República Popular China para
+obtener chips de computación avanzada, desarrollar y mantener supercomputadores
+y fabricar semiconductores avanzados. Entre otras medidas,
+estas normas añaden nuevos requisitos de licencia para los productos destinados
+en China a un uso final en supercomputadores o en el desarrollo o la producción
+de semiconductores~\cite{bis2022export}.
+
+Por su parte, la Unión Europea financia el desarrollo de tecnología basada en
+RISC-V. En febrero de 2023, la Empresa Común EuroHPC abrió una convocatoria para
+desarrollar tecnología innovadora de hardware y software para computación de
+altas prestaciones (\acsu{HPC}) basada en el ecosistema abierto
+RISC-V. Según la propia convocatoria, esta iniciativa
+busca construir y reforzar la propia capacidad de innovación de la Unión,
+contribuye a la soberanía digital más allá de la \acs{HPC} científica y ofrece
+una alternativa creíble y eficiente energéticamente a las soluciones
+propietarias~\cite{eurohpc2023riscv}. De forma similar, la Empresa Común de
+Tecnologías Digitales Clave (KDT) convocó en 2022 propuestas para desarrollar
+bloques de diseño compatibles con RISC-V, con preferencia por que una gran parte
+de ellos se proporcionara con una licencia de código abierto
+permisiva~\cite{kdtju2022riscv}.
+
+\pending{Reglamento de Chips~\cite{chipsact2023}: pensar en si añadir el artículo 1 y los
+considerandos sobre dependencia de terceros países (PDF EUR-Lex).}
+
+% =====================================================================
+\section{Zephyr RTOS}
+\label{sec:zephyr}
+Zephyr es un sistema operativo de tiempo real de código abierto para
+dispositivos embebidos. Este está diseñado para hardware con recursos limitados y
+escala desde microcontroladores pequeños hasta procesadores multinúcleo de 64
+bits. Se distribuye bajo la licencia Apache
+2.0, es decir, permite usarlo para fines comerciales sin tener que pagar derechos, distribuirlo dentro de un producto y mantener cerrado el codigo propio.~\cite{zephyr_intro}.
+
+\textbf{Arquitectura.} El núcleo de Zephyr proporciona hilos, gestión de
+interrupciones, primitivas de sincronización como semáforos y \emph{mutex},
+primitivas de paso de datos como colas de mensajes y tuberías, temporizadores y
+asignación de memoria desde montículos (\emph{heaps}) y bloques de tamaño
+fijo. La planificación se basa en prioridades, con hilos
+cooperativos y expropiables, reparto de tiempo (\emph{time slicing}) opcional,
+planificación por plazo más próximo (\acsu{EDF}) y prioridades
+meta-IRQ. Cada tipo de dispositivo tiene una \acs{API} genérica, de modo que el código de
+la aplicación no depende de un dispositivo concreto, el modelo de dispositivos
+inicializa los controladores que forman parte del sistema, y los dispositivos en
+sí se describen en devicetree. Zephyr reutiliza además
+proyectos mantenidos externamente, llamados módulos, como las \acs{HAL} de los
+fabricantes de silicio y bibliotecas de criptografía, sistemas de ficheros,
+gráficos o pilas de radio. Entre sus servicios figuran la
+abstracción del sistema operativo, con las \acs{API} \acs{POSIX} y CMSIS-RTOS
+para portar código existente a Zephyr, y la conectividad: Bluetooth,
+\acsu{USB}, \acsu{CAN}, LoRa y LoRaWAN, Modbus y módems~\cite{zephyr_intro}.
+
+\textbf{Configuración.} En Zephyr, el hardware se describe con devicetree y las
+funcionalidades de software se seleccionan con Kconfig. Ambos se procesan en
+tiempo de compilación, de modo que una imagen solo contiene lo que la aplicación
+ha habilitado~\cite{zephyr_intro}. Un devicetree es principalmente una
+estructura de datos jerárquica que describe el hardware, y en Zephyr actúa a la
+vez como lenguaje de descripción de hardware y como lenguaje de
+configuración, a partir de sus fuentes y \emph{bindings}, finalmente el
+sistema de compilación genera una cabecera C~\cite{zephyr_dts}.También usa Kconfig, el
+mismo sistema de configuración que usa el núcleo de Linux, permite configurar el
+núcleo y los subsistemas en tiempo de compilación para adaptarlos a las
+necesidades de cada aplicación y plataforma sin modificar el código fuente, y
+excluir de la compilación el código de las funcionalidades no utilizadas para
+ahorrar espacio~\cite{zephyr_kconfig}.
+
+\textbf{Soporte de RISC-V.} Zephyr da soporte a más de 1.200 placas sobre
+diversas arquitecturas, entre ellas ARM Cortex-M, Cortex-A y Cortex-R, Intel x86,
+Tensilica Xtensa y RISC-V de 32 y 64 bits~\cite{zephyr_intro}. En RISC-V, este
+soporte incluye la protección física de memoria (\acsu{PMP}), la \acs{MMU}, el
+modo usuario, varias extensiones de la \acs{ISA} y el
+\emph{semihosting}~\cite{zephyr_riscv}.
+
+\textbf{Gobernanza.} Zephyr es un proyecto de la Linux
+Foundation~\cite{zephyr_web} que funciona como un \acs{RTOS} comunitario y de
+código abierto, en el que la comunidad contribuye a su evolución añadiendo, por
+ejemplo, soporte para nuevo hardware~\cite{zephyr_faq}. Su órgano de gobierno,
+el \emph{Governing Board}, está formado por representantes de los miembros y por
+el presidente del comité técnico (\acsu{TSC}), y se encarga de elegir las
+políticas, articular la estrategia y orientar al \acs{TSC}~\cite{zephyr_board}.
+
+% =====================================================================
+\section{Soluciones existentes}
+\label{sec:soluciones}
+Además de Zephyr (Sección~\ref{sec:zephyr}), existen otros \acs{RTOS} de código
+abierto que dan soporte a RISC-V. Este apartado analiza tres de ellos: FreeRTOS,
+Apache NuttX y Eclipse ThreadX.
+
+\textbf{FreeRTOS.} Es un \acs{RTOS} para sistemas embebidos líder del mercado
+que da soporte a más de 40 arquitecturas de procesador, con una huella de
+memoria reducida y tiempos de ejecución rápidos. Se
+distribuye libremente bajo la licencia de código abierto MIT e incluye un núcleo
+y un conjunto creciente de bibliotecas. Ofrece una única
+base de código para más de 40 arquitecturas de microcontrolador, incluidos los
+microcontroladores RISC-V más recientes, y forma parte de
+Amazon Web Services~\cite{freertos_web}. Su repositorio oficial contiene
+únicamente los ficheros del núcleo y sus \emph{ports} a cada
+arquitectura~\cite{freertos_kernel}.
+
+\textbf{Apache NuttX.} Es un \acs{RTOS} libre y de código abierto centrado en el
+cumplimiento de estándares y en una huella reducida. Es
+escalable desde entornos de microcontroladores de 8 bits hasta de 64 bits, y los
+principales estándares que lo rigen son \acs{POSIX} y \acsu{ANSI}.
+Funciona en más de 15 arquitecturas de CPU, entre ellas ARM, RISC-V, x86 y
+Xtensa, y en más de 300 placas. Pertenece a la Apache Software
+Foundation y se distribuye bajo la licencia Apache 2.0~\cite{nuttx_web}.
+
+\textbf{Eclipse ThreadX.} Es un \acs{RTOS} diseñado específicamente para
+aplicaciones profundamente embebidas~\cite{threadx_repo}. Microsoft cedió la
+tecnología Azure RTOS a la Eclipse Foundation, y hoy ThreadX se presenta como un
+sistema operativo de tiempo real neutral respecto a los fabricantes, de código
+abierto y con certificación de seguridad, bajo una licencia
+permisiva~\cite{threadx_web}, concretamente la licencia MIT.
+Se ha integrado en los \acsu{SDK} y entornos de desarrollo de los fabricantes
+de semiconductores, y dispone de \emph{port} para RISC-V de 32
+bits~\cite{threadx_repo}.
+
+La Tabla~\ref{tab:comparativa} resume las cuatro alternativas. Todas son de
+código abierto y dan soporte a RISC-V; se diferencian en la organización que las
+gobierna y en el alcance de lo que ofrecen sobre el núcleo.
+
 \begin{table}[htbp]
   \centering
-  \caption{Herramientas y tecnologías utilizadas.}
-  \label{tab:herramientas}
+  \caption{Comparativa de sistemas operativos de tiempo real de código abierto
+    con soporte para RISC-V.}
+  \label{tab:comparativa}
   \small
-  \begin{tabularx}{\textwidth}{@{}lllL@{}}
+  \begin{tabularx}{\textwidth}{@{}lp{1.7cm}LLL@{}}
     \toprule
-    \textbf{Capa} & \textbf{Herramienta} & \textbf{Versión}
-      & \textbf{Motivo de la elección} \\
+    \textbf{RTOS} & \textbf{Licencia} & \textbf{Gobernanza}
+      & \textbf{Hardware soportado} & \textbf{Alcance} \\
     \midrule
-    Sistema operativo & Zephyr RTOS~\cite{zephyr_intro}
-      & 4.5.99\textsuperscript{a}
-      & \acs{RTOS} objeto del proyecto (Capítulo~\ref{cap:estado}) \\
-    Espacio de trabajo & west~\cite{zephyr_intro} & 1.5.0
-      & Herramienta oficial de Zephyr para gestionar sus repositorios y
-        compilar, grabar y depurar aplicaciones \\
-    Compiladores & Zephyr SDK~\cite{zephyr_intro} & 1.0.1 (GCC 14.3.0)
-      & Incluye los compiladores para RISC-V (ESP32-C3) y Arm Cortex-M7
-        (i.MX~RT1021) \\
-    Compilación & CMake~\cite{zephyr_intro} / Ninja & 4.4.3 / 1.13.2
-      & Base del sistema de compilación de Zephyr \\
-    Lenguaje auxiliar & Python & 3.15.2
-      & Necesario para west y los \emph{scripts} de Zephyr \\
-    Control de versiones & Git & 2.56.1
-      & Historial del código y base de la integración continua \\
-    Editor & Visual Studio Code & 1.148.0
-      & \pending{motivo (extensiones usadas, p.\,ej., Espressif, MCUXpresso)} \\
-    Integración continua & \pending{herramienta} & \pending{versión}
-      & \pending{motivo (p.\,ej., banco de pruebas de HMS)} \\
-    Depuración (NXP) & \pending{sonda/herramienta} & \pending{versión}
-      & \pending{motivo} \\
-    Analizador lógico & \pending{software} & \pending{versión}
-      & \pending{motivo} \\
-    \bottomrule
-  \end{tabularx}
-  \par\vspace{2pt}{\footnotesize \textsuperscript{a}\,Rama principal de
-    desarrollo, posterior a la versión 4.5.0.\par}
-  \fuente{Elaboración propia.}
-\end{table}
-
-\section{Viabilidad económica}
-\label{sec:viabilidad-economica}
-
-Este apartado estima el coste de desarrollar la plataforma común objeto de este
-trabajo. No incluye el coste de que HMS Networks la adopte después en sus
-productos: la migración de productos queda fuera del alcance
-(Sección~\ref{sec:alcance}), y ese coste dependerá del número de productos que
-se migren y lo asumirá el personal de la empresa.
-
-\subsection{Coste de personal}
-\label{sec:coste-personal}
-
-La dedicación del proyecto es de 300 horas, las correspondientes a los 12
-créditos ECTS del \acs{TFG}. Para valorarlas se han usado tres criterios:
-
-\begin{description}
-  \item[Salario de referencia.] Se toma el XIX Convenio colectivo estatal de
-    empresas de consultoría, tecnologías de la información y estudios de
-    mercado~\cite{convenio_consultoria2025}, en su Área~3 (desarrollo de
-    software, programación y explotación de sistemas), Grupo~C, Nivel~3, que
-    corresponde a personas con los conocimientos necesarios y poca experiencia
-    profesional. Su salario anual para 2026 es de \num{24105.37}~€ (salario base
-    y plus convenio, en 14 pagas) para una jornada de \num{1800} horas anuales,
-    es decir, \num{13.39}~€/h.
-  \item[Coste para la empresa.] Al salario se le suman las cotizaciones a cargo
-    de la empresa en 2026 para un contrato indefinido: 23,60\,\% por
-    contingencias comunes, 5,50\,\% por desempleo, 0,20\,\% al Fondo de
-    Garantía Salarial, 0,60\,\% por formación profesional y 0,75\,\% pPiensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercadoor el
-    mecanismo de equidad intergeneracional~\cite{orden_cotizacion2026}, en total
-    un 30,65\,\%. El coste resultante es de \num{17.50}~€/h. No se incluye la
-    cotización por accidentes de trabajo y enfermedades profesionales, que
-    depende de la actividad de la empresa.
-  % RELLENAR: tarifa €/h que cobraría una empresa externa por desarrollar
-  % firmware embebido, con su fuente (\cite{...}). Ej.: «Según ..., la tarifa
-  % media de un servicio externo de desarrollo de firmware es de XX €/h.»
-  \item[Coste de mercado.] \pending{Tarifa horaria de mercado (€/h) con fuente.}
-\end{description}
-
-El convenio se usa como referencia pública del sector; el convenio aplicable a
-HMS Networks y sus condiciones salariales pueden ser distintos. La
-Tabla~\ref{tab:coste-personal} resume el coste de personal con cada criterio.
-
-\begin{table}[htbp]
-  \centeringPiensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercado
-  \caption{Coste de personal del proyecto según el criterio de valoración.}
-  \label{tab:coste-personal}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    \textbf{Criterio} & \textbf{€/h} & \textbf{Horas} & \textbf{Total (€)} \\
-    \midrule
-    Salario de referencia & \num{13.39} & 300 & \num{4017.00} \\
-    Coste para la empresa & \num{17.50} & 300 & \num{5250.00} \\
-    % RELLENAR: €/h de mercado y total = €/h x 300
-    Coste de mercado      & \pending{€/h} & 300 & \pending{total} \\
-    \bottomrule
-  \end{tabular}
-  \fuente{Elaboración propia a partir de~\cite{convenio_consultoria2025,orden_cotizacion2026}.}
-\end{table}
-
-\subsection{Coste de material}Piensa que el coste de implementacion para el personal de hms sera diferente ya que esto se supone que es una plantilla para que más adelante puedan implementarlo, pero podemos poner el salario de referencia, el coste real para la empresa y el coste de mercado  
-\label{sec:coste-material}
-
-La Tabla~\ref{tab:coste-material} recoge el material utilizado. Los equipos de
-uso general se imputan por amortización durante los meses de uso del proyecto,
-con una vida útil de 48 meses. La placa de HMS Networks con el procesador
-i.MX~RT1021 la ha cedido la empresa y no se imputa al proyecto. El software
-utilizado es libre o gratuito; en particular, Zephyr se distribuye bajo la
-licencia Apache~2.0~\cite{zephyr_intro}.
-
-% RELLENAR (Tabla de material):
-%   - Portátil: Imputado = Precio x meses de uso / 48.
-%   - Analizador lógico y otros: una fila por elemento (modelo y precio con
-%     IVA), con su fuente (factura o tienda). Si es material de la empresa,
-%     pon «Cedido» y «---» como en la placa de HMS. Si es tuyo y de uso
-%     general, amortízalo como el portátil; si es solo para el proyecto,
-%     impútalo entero.
-%   - Total = suma de la columna «Imputado».
-\begin{table}[htbp]
-  \centering
-  \caption{Coste de material del proyecto (precios con IVA).}
-  \label{tab:coste-material}
-  \begin{tabularx}{\textwidth}{@{}Lrr@{}}
-    \toprule
-    \textbf{Concepto} & \textbf{Precio (€)} & \textbf{Imputado (€)} \\
-    \midrule
-    Placa ESP32-C3-DevKitM-1~\cite{digikey_esp32c3} & \num{8.59} & \num{8.59} \\
-    Placa de HMS Networks (i.MX~RT1021) & Cedida & --- \\
-    Portátil propio, \pending{modelo} (amortización \pending{meses}/48)
-      & \pending{precio} & \pending{imputado} \\
-    Analizador lógico, \pending{modelo} & \pending{precio} & \pending{imputado} \\
-    Depurador, \pending{modelo} & \pending{precio} & \pending{imputado} \\
-    Adaptador USB a RS-485, \pending{modelo} & \pending{precio} & \pending{imputado} \\
-    Software (Zephyr y herramientas libres) & 0 & 0 \\
-    \midrule
-    \textbf{Total} & & \pending{suma} \\
+    FreeRTOS~\cite{freertos_web,freertos_kernel} & MIT
+      & Amazon Web Services
+      & Más de 40 arquitecturas, incluida RISC-V
+      & Núcleo y bibliotecas \\
+    Apache NuttX~\cite{nuttx_web} & Apache 2.0
+      & Apache Software Foundation
+      & Más de 15 arquitecturas, incluida RISC-V; más de 300 placas
+      & Orientado a los estándares \acs{POSIX} y \acs{ANSI} \\
+    Eclipse ThreadX~\cite{threadx_web,threadx_repo} & MIT
+      & Eclipse Foundation
+      & Varias arquitecturas, incluida RISC-V de 32 bits
+      & Integrado en los \acs{SDK} de los fabricantes; certificación de seguridad \\
+    Zephyr~\cite{zephyr_intro,zephyr_web} & Apache 2.0
+      & Linux Foundation
+      & Más de 1.200 placas, incluida RISC-V de 32 y 64 bits
+      & \acs{API} genérica de controladores, devicetree y Kconfig; \acs{POSIX} y CMSIS-RTOS \\
     \bottomrule
   \end{tabularx}
   \fuente{Elaboración propia a partir de las fuentes citadas (consulta: diciembre de 2026).}
 \end{table}
 
-\subsection{Coste total}
-\label{sec:coste-total}
+% =====================================================================
+\section{Conclusiones del capítulo}
+\label{sec:conclusiones-estado}
 
-La Tabla~\ref{tab:coste-total} suma el coste de personal y el de material con
-cada criterio de valoración.
+\pending{Hay que reescribir un poco mejor las conclusiones}
 
-% RELLENAR: Material = total de la Tabla de material (igual en las tres filas).
-%           Total = Personal + Material.
-\begin{table}[htbp]
-  \centering
-  \caption{Coste total del proyecto según el criterio de valoración.}
-  \label{tab:coste-total}
-  \begin{tabular}{@{}lrrr@{}}
-    \toprule
-    \textbf{Criterio} & \textbf{Personal (€)} & \textbf{Material (€)}
-      & \textbf{Total (€)} \\
-    \midrule
-    Salario de referencia & \num{4017.00} & \pending{material} & \pending{total} \\
-    Coste para la empresa & \num{5250.00} & \pending{material} & \pending{total} \\
-    Coste de mercado      & \pending{personal} & \pending{material} & \pending{total} \\
-    \bottomrule
-  \end{tabular}
-  \fuente{Elaboración propia a partir de las Tablas~\ref{tab:coste-personal}
-    y~\ref{tab:coste-material}.}
-\end{table}
+Este capítulo ha mostrado que la portabilidad del firmware entre plataformas se
+apoya en separar el software dependiente del hardware, la \acs{HAL}, del
+independiente, y en abstraer el sistema operativo mediante una \acs{OSAL}
+(Sección~\ref{sec:abstraccion}). También ha mostrado que RISC-V ofrece una
+\acs{ISA} abierta y libre de \emph{royalties}, gobernada por una organización sin
+ánimo de lucro (Sección~\ref{sec:riscv}), en un contexto en el que las
+restricciones a la exportación de semiconductores conviven con la financiación
+europea de tecnología basada en RISC-V para reforzar la soberanía digital
+(Sección~\ref{sec:soberania}).
 
-% RELLENAR: una o dos frases que interpreten el total (p.\,ej., qué criterio
-% refleja mejor el coste real para HMS y por qué).
-
-\section{Viabilidad legal}
-\label{sec:viabilidad-legal}
-
-\subsection{Licencias del software}
-\label{sec:licencias}
-
-Zephyr se distribuye en su conjunto bajo la licencia Apache~2.0, aunque
-reutiliza un pequeño número de paquetes, \emph{scripts} y otros ficheros cubiertos
-por otras licencias, que el proyecto declara de forma centralizada~\cite{zephyr_licensing}.
-Lo mismo ocurre con los módulos que aportan las \acs{HAL} de los fabricantes: el
-de Espressif se distribuye bajo la licencia Apache~2.0~\cite{hal_espressif}, y el
-de NXP incluye una licencia BSD de tres cláusulas~\cite{hal_nxp}. Ambas son
-licencias permisivas que permiten el uso del código en productos comerciales.
-
-La licencia Apache~2.0 permite reproducir y distribuir el trabajo, con o sin
-modificaciones, siempre que se entregue una copia de la licencia, se marquen de
-forma visible los ficheros modificados, se conserven los avisos de derechos de
-autor, patentes, marcas y atribución del código original y, si lo hay, se
-incluya el contenido del fichero \texttt{NOTICE}. Además, cada contribuidor
-concede una licencia de patentes perpetua, mundial, gratuita y libre de
-\emph{royalties} sobre su contribución~\cite{apache2}.
-
-El código desarrollado en este trabajo se publica como código abierto bajo la
-licencia \pending{licencia elegida para ZephyrSystem (p.\,ej., Apache~2.0, la
-misma que Zephyr)}. Las contribuciones que se envíen al propio proyecto Zephyr
-deben seguir el proceso del \emph{Developer Certificate of Origin} (\acsu{DCO}):
-cada \emph{commit} incluye una línea \texttt{Signed-off-by} con la que su autor
-certifica que tiene derecho a aportar ese código bajo la licencia del
-proyecto~\cite{zephyr_contrib}.
-
-\subsection{Confidencialidad}
-\label{sec:confidencialidad}
-
-\pending{Confirmar con HMS Networks si existe un acuerdo de confidencialidad y
-qué puede publicarse en la memoria y en el repositorio (esquemas y datos de la
-placa propia, código interno, nombres de productos).}
-
-\subsection{Protección de datos}
-\label{sec:proteccion-datos}
-
-La plataforma y la aplicación de demostración no recogen ni tratan datos
-personales, por lo que no les resulta de aplicación el Reglamento General de
-Protección de Datos (\acsu{RGPD})~\cite{rgpd2016}.
-
-\subsection{Normativa de producto}
-\label{sec:normativa-producto}
-
-Este trabajo no comercializa ni certifica ningún producto
-(Sección~\ref{sec:alcance}), pero los productos de HMS Networks que se
-construyan sobre esta plataforma sí estarán sujetos a normativa europea de
-producto. Si incorporan comunicación inalámbrica, como el Wi-Fi o el Bluetooth
-de los ESP32, les afectará la Directiva de equipos radioeléctricos
-(\acsu{RED}), que establece el marco regulador para comercializar equipos
-radioeléctricos y fija requisitos esenciales de seguridad y salud,
-compatibilidad electromagnética y uso eficiente del espectro
-radioeléctrico~\cite{ec_red}.
-
-Además, el Reglamento de Ciberresiliencia (\acsu{CRA}) protege a consumidores y
-empresas que adquieren productos de hardware o software con elementos digitales,
-con requisitos que abarcan su planificación, diseño, desarrollo y mantenimiento,
-y obliga a los fabricantes a gestionar las vulnerabilidades durante todo el
-ciclo de vida del producto. Entró en vigor el 10 de diciembre de 2024; sus
-obligaciones de notificación se aplican desde el 11 de septiembre de 2026, y las
-obligaciones principales, desde el 11 de diciembre de 2027~\cite{ec_cra}. El
-cumplimiento de ambas normas queda como trabajo futuro, al llevar la plataforma
-a productos reales.
-
-\section{Sostenibilidad e impacto social}
-\label{sec:sostenibilidad}
-
-\textbf{Impacto económico.} El objetivo del proyecto es que el firmware de HMS
-Networks deje de estar atado a un procesador y a un sistema operativo concretos.
-Separar el software dependiente del hardware del resto reduce el periodo de
-desarrollo de nuevos sistemas y aumenta la reutilización del
-software~\cite{peng2012uhal}, de modo que un cambio de componente, motivado por
-ejemplo por problemas de suministro (Sección~\ref{sec:soberania}), no obliga a
-reescribir la aplicación.
-
-\textbf{Impacto ambiental.} Las pasarelas de HMS Networks se emplean en la
-automatización de edificios, sobre todo en climatización. Alrededor del 40\,\%
-de la energía consumida en la Unión Europea se utiliza en edificios, y la
-Directiva de eficiencia energética de los edificios introduce requisitos de
-automatización y control para los edificios no residenciales~\cite{ec_epbd}.
-Una plataforma común facilita llevar estas funciones a nuevos productos y
-procesadores. El impacto del propio desarrollo es reducido: se ha trabajado con
-placas de evaluación de bajo consumo y con un portátil.
-
-\textbf{Impacto social.} El código se publica como código abierto
-(Sección~\ref{sec:licencias}), por lo que cualquier empresa o persona puede
-reutilizarlo. Además, al construirse sobre Zephyr y validarse en RISC-V, el
-proyecto apoya dos ecosistemas abiertos que la Unión Europea vincula a su
-soberanía digital (Sección~\ref{sec:soberania}).
-
-La Tabla~\ref{tab:ods} relaciona el proyecto con las metas de los Objetivos de
-Desarrollo Sostenible (\acsu{ODS}) de Naciones Unidas a las que contribuye.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Relación del proyecto con los Objetivos de Desarrollo Sostenible.}
-  \label{tab:ods}
-  \small
-  \begin{tabularx}{\textwidth}{@{}lLL@{}}
-    \toprule
-    \textbf{ODS} & \textbf{Meta} & \textbf{Relación con el proyecto} \\
-    \midrule
-    7~\cite{un_sdg7} & 7.3: de aquí a 2030, duplicar la tasa mundial de mejora
-      de la eficiencia energética.
-      & Plataforma para pasarelas de automatización y climatización de
-        edificios. \\
-    9~\cite{un_sdg9} & 9.4: modernizar la infraestructura y reconvertir las
-      industrias para que sean sostenibles, con un uso más eficiente de los
-      recursos.
-      & Reutilización del firmware entre procesadores y menor esfuerzo al
-        cambiar de componente. \\
-    9~\cite{un_sdg9} & 9.5: aumentar la investigación científica y mejorar la
-      capacidad tecnológica de los sectores industriales.
-      & Adopción de Zephyr y RISC-V en la empresa y publicación del código. \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de~\cite{un_sdg7,un_sdg9}.}
-\end{table}
+Todos los \acs{RTOS} de código abierto analizados dan soporte a RISC-V, pero
+Zephyr es el que reúne en un mismo proyecto la abstracción del hardware, mediante
+una \acs{API} genérica de controladores y devicetree, la abstracción del sistema
+operativo, mediante \acs{POSIX} y CMSIS-RTOS, y servicios como Modbus, bajo la
+gobernanza neutral de la Linux Foundation (Tabla~\ref{tab:comparativa}). Por
+ello, este trabajo adopta Zephyr como base de la plataforma común y RISC-V como
+arquitectura sobre la que validarla.
