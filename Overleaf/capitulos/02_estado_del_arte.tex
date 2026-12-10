@@ -12,18 +12,18 @@ que cubre este trabajo.
 \subsection{Sistemas embebidos y microcontroladores}
 \label{sec:embebidos}
 
-Un sistema embebido es un sistema basado en microprocesadores que se diseña con
+Un sistema embebido es un sistema basado en microprocesadores/microcontroladores que se diseña con
 la intención de controlar una función o un conjunto concreto de
 funciones~\cite{heath2002embedded}. A diferencia de un ordenador convencional,
-no está pensado para que el usuario final lo programe: este puede elegir
+no está pensado para que el usuario final lo programe, se pueden elegir
 configuraciones que varían ligeramente su funcionamiento, pero no puede
 reemplazar el software que lo compone. Un ejemplo claro es la centralita del
-sistema antibloqueo de frenos (\acsu{ABS}) de un coche: cuando el ABS tiene que
+sistema antibloqueo de frenos (\acsu{ABS}) de un coche, cuando el ABS tiene que
 actuar, el sistema se dedica única y exclusivamente a detectar el bloqueo de las
 ruedas y a activar el antibloqueo de inmediato, sin retardos ni errores.
 
-Podríamos decir que un ordenador convencional tiene el objetivo de ser moldeable
-y flexible, mientras que un sistema embebido tiene el objetivo de ejecutar con
+Podríamos decir que un ordenador convencional tiene el objetivo de ser más usable
+y flexible, mientras que un sistema embebido és mucho más rígido en cuanto usabilidad, pero tiene el objetivo de ejecutar con
 excelencia una sola funcionalidad.
 
 \pending{Explicar qué es un microcontrolador (el título lo promete) y añadir un
@@ -32,13 +32,9 @@ elemento visual, p.\,ej.\ diagrama de bloques CPU/memoria/periféricos.}
 \subsection{Sistemas operativos en tiempo real}
 \label{sec:rtos}
 
-\alumnonote{Este párrafo es una traducción casi literal del resumen del
-artículo citado («Este artículo ofrece…», «durante los últimos 20 años»).
-Reescribir con palabras propias y centrado en lo que necesita este TFG.}
-
 Los sistemas operativos de tiempo real (\acsu{RTOS}) proporcionan soporte básico
 para la planificación, la gestión de recursos, la sincronización, la
-comunicación, la temporización precisa y la E/S~\cite{stankovic2004rtos}. Los
+comunicación, la temporización precisa y la E/S. Los
 \acs{RTOS} han evolucionado desde sistemas especializados de uso único hasta una
 amplia variedad de sistemas operativos de propósito más general (como las
 variantes de tiempo real de Linux). También hemos visto una evolución desde
@@ -57,16 +53,7 @@ en composición y versiones de tiempo real de sistemas operativos populares como
 Linux y Windows NT. Muchos estándares de la industria se han visto influidos por
 la investigación en \acs{RTOS}, entre ellos las extensiones de tiempo real de
 \acsu{POSIX}, la \emph{Real-Time Specification for Java}, OSEK (estándar de
-\acs{RTOS} para automoción), Ada83 y Ada95. Este artículo ofrece una visión
-general de las arquitecturas, principios, paradigmas y nuevas ideas
-desarrollados en la investigación sobre \acs{RTOS} durante los últimos 20 años.
-El artículo se centra en la investigación realizada en el contexto de \acs{RTOS}
-completos. Cabe señalar que se ha llevado a cabo y publicado mucha más
-investigación sobre \acs{RTOS} centrada en aspectos específicos de los
-\acs{RTOS}. Por ejemplo, la investigación sobre sincronización y gestión de
-memoria en tiempo real ha dado muchos resultados interesantes. Además, muchas de
-las ideas expuestas en el artículo complementario sobre planificación en tiempo
-real también se encuentran en diversos \acs{RTOS}.
+\acs{RTOS} para automoción), Ada83 y Ada95.~\cite{stankovic2004rtos}
 
 \subsection{Capas de abstracción}
 \label{sec:abstraccion}
@@ -76,10 +63,10 @@ hardware requiere mucho esfuerzo de ajuste, modificación y depuración. Para
 mejorar la portabilidad y la reutilización, el software se separa generalmente
 en una capa dependiente del hardware, denominada capa de abstracción de hardware
 (\acsu{HAL}), y varias capas independientes del hardware, que incluyen el
-sistema operativo y la aplicación~\cite{peng2012uhal}.
+sistema operativo y la aplicación.
 
 La \acs{HAL} se sitúa entre el hardware y el sistema operativo y oculta a las
-capas superiores los detalles de la plataforma~\cite{peng2012uhal}. Incluye todo
+capas superiores los detalles de la plataforma~\cite{peng2012uhal}, este incluye todo
 el software que depende directamente del hardware, como el código de arranque,
 el cambio de contexto o el acceso a recursos como la \acsu{MMU} o los
 temporizadores, y ofrece interfaces de programación (\acsu{API}) para la gestión
@@ -89,19 +76,18 @@ dispositivo de E/S, la \acs{HAL} abarca también el cambio de contexto y las
 interrupciones~\cite{yoo2003hal}.
 
 El software diseñado sobre las \acs{API} de la \acs{HAL} es portable a cualquier
-arquitectura sobre la que estas puedan implementarse~\cite{yoo2003hal}, lo que
+arquitectura sobre la que estas puedan implementarse, lo que
 reduce el tiempo de desarrollo y de salida al mercado y aumenta la
-reutilización. Sin embargo, las \acs{HAL} integradas en un
+reutilización, sin embargo, las \acs{HAL} integradas en un
 sistema operativo suelen ser específicas de él y, por tanto, no
-reutilizables~\cite{peng2012uhal}.
+reutilizables~\cite{peng2012uhal}~\cite{yoo2003hal}.
 
 Por encima del sistema operativo, las capas de abstracción del sistema operativo
 (\acsu{OSAL}) encapsulan en \acs{API} comunes las funciones de sistema que
 ofrece cualquier sistema operativo, lo que facilita portar el código entre
-plataformas~\cite{zephyr_osal}. Un ejemplo extendido en aplicaciones \acsu{IoT}
-y embebidas es \acs{POSIX}~\cite{zephyr_posix}.
+plataformas~\cite{zephyr_osal}.
 
-La Figura~\ref{fig:capas-abstraccion} resume esta organización en capas: la
+La Figura~\ref{fig:capas-abstraccion} resume esta organización en capas, la
 \acs{HAL} es la capa de software dependiente del hardware, mientras que el
 sistema operativo, la \acs{OSAL} y la aplicación son capas independientes del
 hardware~\cite{peng2012uhal}.
@@ -135,86 +121,51 @@ hardware~\cite{peng2012uhal}.
   \fuente{Elaboración propia a partir de~\cite{peng2012uhal,yoo2003hal,zephyr_osal}.}
 \end{figure}
 
+\FloatBarrier
 \subsection{Protocolos de comunicación industriales}
 \label{sec:protocolos}
 
 Las pasarelas de automatización de edificios descritas en el
-Capítulo~\ref{cap:introduccion} trabajan con varios protocolos de comunicación.
-A continuación se describen los tres principales: Modbus, BACnet y KNX.
+Capítulo~\ref{cap:introduccion} trabajan con varios protocolos de comunicación en
+este trabajo se utiliza Modbus para la aplicación de demostración, por lo que este se
+describe en detalle. Por otro lado, tenemos otros protocolos como BACnet y KNX que se presentan brevemente como contexto.
 
-\textbf{Modbus.} Es un protocolo de mensajería de capa de aplicación, situado
-en el nivel 7 del modelo \acsu{OSI}, que proporciona comunicación
-cliente/servidor entre dispositivos conectados a distintos tipos de buses o
-redes. Estándar serie de facto en la industria desde 1979,
-Modbus sigue permitiendo la comunicación de millones de dispositivos de
-automatización. Actualmente se implementa mediante
+Estándar serie de facto en la industria desde 1979,
+Modbus permite la comunicación de millones de dispositivos de
+automatización, actualmente se implementa mediante
 \acsu{TCP}/\acsu{IP} sobre Ethernet y mediante transmisión serie asíncrona sobre
-diversos medios: cable (EIA/TIA-232-E, EIA-422, EIA/TIA-485-A), fibra o
-radio~\cite{modbus_app}.
+diversos medios como cable de cobre convencional, fibra o
+radio~\cite{modbus_app}. Este trabaja sobre la capa 7 de aplicación y en la capa 2 de enlace de datos.
 
-Sobre línea serie, Modbus es un protocolo maestro-esclavo que se sitúa en el
-nivel 2 del modelo \acs{OSI}: un nodo maestro envía órdenes explícitas a uno de
-los nodos esclavos y procesa sus respuestas. La
+Modbus es principalmente un protocolo de mensajería de capa de aplicación, situado
+en el nivel 7 del modelo \acsu{OSI}, que proporciona comunicación entre dispositivos conectados a distintos tipos de buses o redes.
+
+Pero tambien actua sobre línea serie, es decir, a través de un enlace en el que los bits se
+transmiten uno tras otro por un mismo canal (por ejemplo, RS-485), la
+especificación añade por debajo del protocolo de aplicación, situado en el nivel 2 del modelo \acs{OSI}, llamada capa de enlace, que basicamente se encarga de delimitar
+las tramas, direccionar los nodos y detectar errores. Este protocolo es de tipo
+cliente-servidor (antes denominado maestro-esclavo), un único nodo cliente envía
+peticiones explícitas a uno de los nodos servidores y procesa sus respuestas. La
 especificación define dos modos de transmisión, \acsu{RTU} y \acsu{ASCII}, y la
-interfaz física más habitual es RS-485 de dos hilos~\cite{modbus_serial}. En la
+interfaz física más habitual es RS-485 de dos hilos (cables)~\cite{modbus_serial}. En la
 variante Modbus TCP, todas las unidades de datos de aplicación (\acsu{ADU}) se
 envían por \acs{TCP} al puerto registrado 502~\cite{modbus_tcp}.
 
-\textbf{BACnet.} Es el estándar global de comunicación de datos para redes de
-automatización y control de edificios. Fue desarrollado, y
-es mantenido de forma continua, por el Comité BACnet, conocido formalmente como
-SSPC 135~\cite{bacnet_about}, y es un estándar internacional (ISO 16484-5), un
-estándar europeo y un estándar nacional en muchos países. Da
-soporte explícito a numerosos sistemas del edificio, como la climatización
-(\acsu{HVAC}), la iluminación, el control de accesos o la gestión de la
-energía. En cuanto al medio físico, admite una tecnología de
-red específica de par trenzado (\acsu{MSTP}) diseñada para aplicaciones de
-control de edificios, así como redes IPv4 e IPv6, que dan cabida a Ethernet,
-Wi-Fi y otras tecnologías de red~\cite{bacnet_faq}.
-
-\textbf{KNX.} Es un estándar internacional para viviendas y edificios
-inteligentes que conecta la iluminación, la calefacción, las persianas, la
-seguridad y la gestión energética para que todo funcione en
-conjunto~\cite{knx_what}. Su medio de transmisión más consolidado y extendido es
-KNX TP, que utiliza un cable de bus de par trenzado dedicado, diseñado
-específicamente para la automatización de edificios. Dispone
-además de una extensión inalámbrica, KNX RF, y de KNXnet/IP, que permite
-transportar telegramas KNX a través de redes troncales Ethernet e
-IP~\cite{knx_tech}.
-
-La Tabla~\ref{tab:protocolos} resume las características principales de los
-tres protocolos.
-
-\begin{table}[htbp]
-  \centering
-  \caption{Resumen de los protocolos de comunicación industriales analizados.}
-  \label{tab:protocolos}
-  \begin{tabularx}{\textwidth}{@{}lLLL@{}}
-    \toprule
-    \textbf{Protocolo} & \textbf{Mantenimiento y norma}
-      & \textbf{Medios físicos} & \textbf{Aplicaciones} \\
-    \midrule
-    Modbus & Modbus Organization
-      & RS-485, RS-232, Ethernet (\acs{TCP}/\acs{IP})
-      & Dispositivos de automatización \\
-    BACnet & Comité SSPC 135; ISO 16484-5
-      & \acs{MSTP}, IPv4/IPv6 (Ethernet, Wi-Fi)
-      & \acs{HVAC}, iluminación, control de accesos, energía \\
-    KNX & KNX Association
-      & Par trenzado (TP), radiofrecuencia (RF), KNXnet/IP
-      & Iluminación, calefacción, persianas, seguridad \\
-    \bottomrule
-  \end{tabularx}
-  \fuente{Elaboración propia a partir de~\cite{modbus_app,modbus_serial,modbus_tcp,bacnet_about,bacnet_faq,knx_what,knx_tech}.}
-\end{table}
-
-\pending{KNX: añadir número de norma (ISO/IEC 14543-3, EN 50090) con fuente
-oficial.}
+Además de Modbus, las pasarelas de HMS Networks trabajan con otros dos protocolos
+de automatización de edificios. BACnet es el estándar global de comunicación de
+datos para redes de automatización y control de edificios, mantenido por el
+comité SSPC 135~\cite{bacnet_about}, y da soporte explícito a sistemas como la
+climatización (\acsu{HVAC}), la iluminación o el control de
+accesos~\cite{bacnet_faq}. KNX es un estándar internacional para viviendas y
+edificios inteligentes que conecta la iluminación, la calefacción, las
+persianas, la seguridad y la gestión energética~\cite{knx_what}. Ninguno de los
+dos se implementa en este trabajo (Sección~\ref{sec:alcance}), su incorporación
+sobre la plataforma queda como trabajo futuro.
 
 % =====================================================================
 \section{La arquitectura RISC-V}
 \label{sec:riscv}
-RISC-V es una arquitectura del juego de instrucciones (\acsu{ISA}) que se
+RISC-V es una arquitectura cuyo juego de instrucciones (\acsu{ISA}) se
 diseñó originalmente para dar soporte a la investigación y la docencia en
 arquitectura de computadores, pero que aspira a convertirse también en una
 arquitectura estándar, libre y abierta para implementaciones
@@ -222,9 +173,8 @@ industriales. Entre los objetivos de su diseño figura el de
 ser una \acs{ISA} completamente abierta y disponible libremente para el mundo
 académico y la industria~\cite{riscv_unpriv}.
 
-Una \acs{ISA} RISC-V se define como una \acs{ISA} entera base, que debe estar
-presente en cualquier implementación, más extensiones opcionales.
-Hay dos variantes base principales, RV32I y RV64I, que proporcionan espacios de
+Una \acs{ISA} RISC-V se define como un set de instrucciones entero base, este set debe estar
+presente en cualquier implementación, existen dos variantes base principales, RV32I y RV64I, que proporcionan espacios de
 direcciones de 32 y 64 bits respectivamente, y dos variantes reducidas, RV32E y
 RV64E, añadidas para dar soporte a microcontroladores pequeños y que tienen la
 mitad de registros enteros. Sobre la base se definen
@@ -232,12 +182,12 @@ extensiones estándar: «M» añade multiplicación y división entera; «A»,
 instrucciones atómicas; «F» y «D», aritmética de coma flotante de simple y
 doble precisión, y «C», formas de 16 bits de las instrucciones más
 comunes. Las extensiones estándar las define RISC-V
-International; cualquier extensión no definida por esta organización es no
+International, por ende, cualquier extensión no definida por esta organización es no
 estándar~\cite{riscv_unpriv}. Por su parte, los perfiles especifican un conjunto
 común, mucho más reducido, de opciones de la \acs{ISA} que aporta el mayor valor
-a la mayoría de los usuarios: cada perfil se construye sobre una \acs{ISA} base
-estándar más un conjunto de extensiones obligatorias. Por
-ejemplo, RVA20 y RVA22 son perfiles para procesadores de
+a la mayoría de los usuarios, cada perfil se construye sobre una \acs{ISA} base
+estándar más un conjunto de extensiones obligatorias, por
+ejemplo, RVA20 y RVA22, que son perfiles para procesadores de
 aplicación~\cite{riscv_profiles}.
 
 RISC-V International es la sede global, sin ánimo de lucro, del estándar abierto
@@ -253,25 +203,26 @@ soluciones y servicios~\cite{riscv_about}.
 \label{sec:isa}
 
 Una \acs{ISA} es, en realidad, una especificación de interfaz y no una
-implementación. Aunque las \acs{ISA} pueden ser
+implementación, dice qué hace el procesador, no cómo lo hace físicamente, basicamente define lo que ve el software, como por ejemplo que instrucciones existen y como se codifican en binario, que registros hay, como se accede a memória y más. Aunque las \acs{ISA} pueden ser
 propietarias por motivos históricos o comerciales, no existe ninguna razón
 técnica de peso para la falta de \acs{ISA} libres y
 abiertas. Empresas con \acs{ISA} de éxito como ARM, IBM
 e Intel tienen patentes sobre particularidades de sus \acs{ISA} que impiden a
-otros usarlas sin licencia; las negociaciones duran entre 6 y 24 meses y pueden
-costar entre 1 y 10 millones de dólares, lo que excluye al mundo académico y a
+otros usarlas sin licencia, las negociaciones para ello pueden durar entre 6 y 24 meses y suele tener un coste de entre 1 y 10 millones de dólares, lo que excluye al mundo académico y a
 quienes trabajan con volúmenes pequeños~\cite{asanovic2014free}.
 
-Además, las \acs{ISA} propietarias no tienen garantizada su continuidad: si una
+Pero el motivo por el cual se quiere fomentar el desarollo en plataformas RISC-V en este trabajo és porque las \acs{ISA} propietarias no tienen garantizada su continuidad, si una
 empresa desaparece, sus \acs{ISA} desaparecen con ella, como ocurrió con Alpha y
-VAX tras la desaparición de DEC. Por todo ello, Asanović
+VAX tras la desaparición de DEC. Por todo ello, los doctores Asanović
 y Patterson concluyen que la industria se beneficiaría de \acs{ISA} libres y
-abiertas viables, del mismo modo que se ha beneficiado del software libre de
+abiertas viables, del mismo modo que el mundo se ha beneficiado del software libre de
 código abierto~\cite{asanovic2014free}.
 
 % =====================================================================
 \section{Dependencia tecnológica y soberanía digital}
 \label{sec:soberania}
+\alumnonote{No estoy seguro de si dejar este parrafo de estados unidos y china}
+
 El 7 de octubre de 2022, la Oficina de Industria y Seguridad (\acsu{BIS}) del
 Departamento de Comercio de los Estados Unidos anunció dos normas de control de
 exportaciones que restringen la capacidad de la República Popular China para
@@ -295,18 +246,17 @@ bloques de diseño compatibles con RISC-V, con preferencia por que una gran part
 de ellos se proporcionara con una licencia de código abierto
 permisiva~\cite{kdtju2022riscv}.
 
-\pending{Reglamento de Chips~\cite{chipsact2023}: añadir el artículo 1 y los
-considerandos sobre dependencia de terceros países (descargar el PDF en
-castellano de EUR-Lex a mano).}
+\pending{Reglamento de Chips~\cite{chipsact2023}: pensar en si añadir el artículo 1 y los
+considerandos sobre dependencia de terceros países (PDF EUR-Lex).}
 
 % =====================================================================
 \section{Zephyr RTOS}
 \label{sec:zephyr}
 Zephyr es un sistema operativo de tiempo real de código abierto para
-dispositivos embebidos. Está diseñado para hardware con recursos limitados y
+dispositivos embebidos. Este está diseñado para hardware con recursos limitados y
 escala desde microcontroladores pequeños hasta procesadores multinúcleo de 64
 bits. Se distribuye bajo la licencia Apache
-2.0~\cite{zephyr_intro}.
+2.0, es decir, permite usarlo para fines comerciales sin tener que pagar derechos, distribuirlo dentro de un producto y mantener cerrado el codigo propio.~\cite{zephyr_intro}.
 
 \textbf{Arquitectura.} El núcleo de Zephyr proporciona hilos, gestión de
 interrupciones, primitivas de sincronización como semáforos y \emph{mutex},
@@ -315,9 +265,8 @@ asignación de memoria desde montículos (\emph{heaps}) y bloques de tamaño
 fijo. La planificación se basa en prioridades, con hilos
 cooperativos y expropiables, reparto de tiempo (\emph{time slicing}) opcional,
 planificación por plazo más próximo (\acsu{EDF}) y prioridades
-meta-IRQ. Siguiendo el enfoque de la Sección~\ref{sec:abstraccion},
-cada tipo de dispositivo tiene una \acs{API} genérica, de modo que el código de
-la aplicación no depende de un dispositivo concreto; el modelo de dispositivos
+meta-IRQ. Cada tipo de dispositivo tiene una \acs{API} genérica, de modo que el código de
+la aplicación no depende de un dispositivo concreto, el modelo de dispositivos
 inicializa los controladores que forman parte del sistema, y los dispositivos en
 sí se describen en devicetree. Zephyr reutiliza además
 proyectos mantenidos externamente, llamados módulos, como las \acs{HAL} de los
@@ -333,8 +282,8 @@ tiempo de compilación, de modo que una imagen solo contiene lo que la aplicaci�
 ha habilitado~\cite{zephyr_intro}. Un devicetree es principalmente una
 estructura de datos jerárquica que describe el hardware, y en Zephyr actúa a la
 vez como lenguaje de descripción de hardware y como lenguaje de
-configuración; a partir de sus fuentes y \emph{bindings}, el
-sistema de compilación genera una cabecera C~\cite{zephyr_dts}. Kconfig, el
+configuración, a partir de sus fuentes y \emph{bindings}, finalmente el
+sistema de compilación genera una cabecera C~\cite{zephyr_dts}.También usa Kconfig, el
 mismo sistema de configuración que usa el núcleo de Linux, permite configurar el
 núcleo y los subsistemas en tiempo de compilación para adaptarlos a las
 necesidades de cada aplicación y plataforma sin modificar el código fuente, y
@@ -431,6 +380,8 @@ gobierna y en el alcance de lo que ofrecen sobre el núcleo.
 % =====================================================================
 \section{Conclusiones del capítulo}
 \label{sec:conclusiones-estado}
+
+\pending{Hay que reescribir un poco mejor las conclusiones}
 
 Este capítulo ha mostrado que la portabilidad del firmware entre plataformas se
 apoya en separar el software dependiente del hardware, la \acs{HAL}, del
